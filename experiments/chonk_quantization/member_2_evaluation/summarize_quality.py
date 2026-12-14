@@ -84,17 +84,17 @@ def plot(path: Path, rows: list[dict], baseline: dict, missing: list[str]) -> No
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
+    from matplotlib.colors import Normalize
 
     by_id = {item["variant_id"]: item for item in rows}
     deltas = np.array([
         [by_id[f"{group.id}-{precision}"].get("delta_nll", math.nan) for precision in ("fp8", "fp4")]
         for group in GROUPS
     ])
-    max_abs = max((abs(row["delta_nll"]) for row in rows if row["status"] == "completed"), default=0)
-    bound = max_abs or 1e-6
-    cmap = plt.get_cmap("RdBu_r").with_extremes(bad="#e5e7eb")
+    color_scale = Normalize(vmin=0, vmax=0.01, clip=True)
+    cmap = plt.get_cmap("Reds").with_extremes(bad="#e5e7eb")
     fig, ax = plt.subplots(figsize=(7.2, 9.4), layout="constrained")
-    image = ax.imshow(deltas, cmap=cmap, vmin=-bound, vmax=bound, aspect="auto")
+    image = ax.imshow(deltas, cmap=cmap, norm=color_scale, aspect="auto")
     ax.set_xticks(range(2), ["FP8 E4M3FN", "MXFP4 E2M1"])
     ax.set_yticks(range(len(GROUPS)), [group.id for group in GROUPS])
     ax.xaxis.tick_top()
@@ -106,7 +106,7 @@ def plot(path: Path, rows: list[dict], baseline: dict, missing: list[str]) -> No
                 " †" if mode == "dequantize_on_load_bf16" else ""
             )
             ax.text(j, i, text, ha="center", va="center", fontsize=9,
-                    color="white" if abs(point) > 0.65 * bound else "#111827")
+                    color="white" if point > 0.0075 else "#111827")
     fig.suptitle("Chonk 120B quality sensitivity", fontsize=15)
     dataset = baseline["dataset"]
     status = "partial " if missing else ""
@@ -117,6 +117,8 @@ def plot(path: Path, rows: list[dict], baseline: dict, missing: list[str]) -> No
     )
     ax.set_xlabel("† Dequantized to BF16 at load", loc="left")
     colorbar = fig.colorbar(image, ax=ax, shrink=0.86, pad=0.08)
+    ticks = np.linspace(color_scale.vmin, color_scale.vmax, 6)
+    colorbar.set_ticks(ticks, labels=[f"{tick:g}" for tick in ticks])
     colorbar.set_label("Δ NLL vs BF16 (nats/token)")
     fig.savefig(path / "sensitivity.png", dpi=200)
     fig.savefig(path / "sensitivity.svg")

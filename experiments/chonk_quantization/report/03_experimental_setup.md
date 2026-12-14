@@ -42,7 +42,7 @@ FP8 settings and metrics are specified in the
 [performance results](05_performance_results.md). Member 2's quality workload
 scores all 60 WikiText-2 raw validation articles under a fixed rolling
 likelihood protocol. Results are joined by artifact ID.
-[Quality results](https://github.com/Hongyu1231/apertus2_experiments_cs433/blob/49c50b4f2e5d024aafbc232510259c464c64f730/experiments/chonk_quantization/report/04_quality_results.md)
+[Quality results](04_quality_results.md)
 
 ## 3.4 Reproducibility handoff
 

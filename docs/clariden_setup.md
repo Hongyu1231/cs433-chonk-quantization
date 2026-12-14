@@ -8,10 +8,10 @@ portal has verified the Unix/SSH username for this workstation; it is filled int
 Git-ignored docs/ssh_config.local. Slurm account, project-store path, and smoke-test
 container image still need confirmation.
 
-The team fork supplied for this project is
-https://github.com/Hongyu1231/apertus2_experiments_cs433. Use the confirmed username
-verbatim, including @ if present. OpenSSH's User setting accepts the complete
-username; the ela and clariden aliases avoid ambiguous user@host command syntax.
+The [current project repository](https://github.com/Hongyu1231/cs433-chonk-quantization)
+contains the report and experiment code. Section 6 records the original setup
+against the earlier fork. Use the confirmed CSCS username verbatim, including
+@ if present. The ela and clariden aliases pass the complete username to OpenSSH.
 
 ## Values to obtain before using compute
 
