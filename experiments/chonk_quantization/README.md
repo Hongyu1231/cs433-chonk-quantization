@@ -3,6 +3,10 @@
 **Report:** [`report/latex/main.pdf`](report/latex/main.pdf)
 (LaTeX source in [`report/latex/`](report/latex/)).
 
+[Interactive Figure 2](report/latex/figure2.html) compares all 18 weight groups.
+Select **Download raw file** on GitHub and open the saved HTML in your browser.
+See the [interaction guide](../../README.md#interactive-figure-2) for overlapping points.
+
 We quantize each of the 18 weight groups of Chonk, a 120B hybrid KDA + MoE
 language model from the Swiss AI Initiative, to FP8 or MXFP4 one group at a
 time. That gives 37 artifacts: one BF16 control and 36 variants. We measure

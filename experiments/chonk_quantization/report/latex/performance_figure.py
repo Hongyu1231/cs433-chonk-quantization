@@ -1,4 +1,4 @@
-"""Run with Python 3 and matplotlib to rebuild Fig. 2 and the table rows."""
+"""Run with Python 3 and matplotlib to rebuild Fig. 2, its offline explorer and the table rows."""
 import json
 from math import isclose
 from pathlib import Path
@@ -24,6 +24,7 @@ def rate(record):
     return median(samples)
 
 
+records = []
 positions = {}
 table = []
 points = {"fp8": [], "fp4": []}
@@ -39,6 +40,10 @@ for row in rows:
     assert isclose(saved, run["peak_gpu_memory_saved_pct"], abs_tol=1e-7)
     assert isclose(loss, 1000 * row["delta_nll"], abs_tol=1e-7)
     positions[row['variant_id']] = (loss, speed, saved)
+    records.append(dict(group=group, fmt="FP8" if fmt == "fp8" else "MXFP4",
+                        loss=loss, speed=speed, saved=saved, job=run["job_id"],
+                        rate=rate(run), control=rate(ref), peak=run["peak_gpu_memory_gb"],
+                        refPeak=ref["peak_gpu_memory_gb"], size=row["logical_weight_bytes"]/1e9))
     points[fmt].append((loss, speed, saved))
     if group in groups:
         name = r"\variant{" + group.replace("_", r"\_") + "}" if fmt == "fp8" else ""
@@ -55,14 +60,16 @@ plt.rcParams.update({"font.size": 8, "pdf.fonttype": 42, "axes.spines.top": Fals
                      "axes.spines.right": False, "axes.linewidth": .6})
 fig, axes = plt.subplots(2, 1, figsize=(3.5, 3.35), sharex=True,
                          gridspec_kw={"height_ratios": [1.25, 1]})
-fig.subplots_adjust(left=.11, right=.97, bottom=.145, top=.89, hspace=.39)
+fig.subplots_adjust(left=.18, right=.96, bottom=.152, top=.9, hspace=.48)
 for ax, metric, label, ticks in zip(axes, (1, 2),
-        ("Throughput change (%)", "Peak GPU memory savings (%)"),
+        ("Throughput change (%)", "Peak GPU memory\nsavings (%)"),
         ([-60, -30, 0, 30], [0, 1, 2])):
     ax.set_xscale("symlog", linthresh=.1, linscale=.45)
     ax.set_xlim(-.11, 13)
     ax.set_yticks(ticks)
-    ax.set_title(label, loc="left", fontsize=8, weight="bold", color="#152e46", pad=5)
+    ax.set_ylabel(label, fontsize=7.6, color="#152e46", labelpad=4)
+    ax.set_xlabel("ΔNLL (10⁻³ nats/token)", fontsize=7.6, labelpad=2)
+    ax.tick_params(axis="x", labelbottom=True)
     ax.tick_params(labelsize=7, length=2, pad=2)
     ax.grid(axis="y", color=".9", lw=.5)
     ax.axvline(0, color=".45", ls=":", lw=.7)
@@ -74,8 +81,8 @@ for ax, metric, label, ticks in zip(axes, (1, 2),
 axes[0].set_ylim(-75, 70)
 axes[1].set_ylim(-.18, 2.15)
 axes[1].set_xticks([-.1,0,.1,.3,1,3,10], ["−0.1","0","0.1","0.3","1","3","10"])
-axes[1].set_xlabel("ΔNLL (10⁻³ nats/token)", labelpad=3)
-axes[0].legend(loc="lower right", bbox_to_anchor=(1.03,1.01), ncol=2, frameon=False,
+fig.align_ylabels(axes)
+axes[0].legend(loc="lower center", bbox_to_anchor=(.5,1.02), ncol=2, frameon=False,
                fontsize=7, handletextpad=.1, columnspacing=.5, borderpad=0)
 
 
@@ -85,7 +92,7 @@ def callout(panel, variant, x, y):
     color = "#005983" if fmt == "fp8" else "#a13d0b"
     axes[panel].annotate(group, (point[0], point[panel+1]),
                          xytext=(x, y), textcoords="axes fraction",
-                         fontsize=6.7, ha="center", va="center", color=color,
+                         fontsize=6.5, ha="center", va="center", color=color,
                          bbox=dict(facecolor="white", edgecolor="none", pad=.6),
                          arrowprops=dict(arrowstyle="-", color=color, lw=.65,
                                          shrinkA=1, shrinkB=3))
@@ -94,7 +101,11 @@ def callout(panel, variant, x, y):
 callout(0, "kda_convolution-fp8", .31, .90)
 callout(0, "moe_shared_output-fp4", .78, .93)
 callout(0, "moe_expert_input-fp8", .23, .12)
-callout(1, "kda_output-fp8", .14, .60)
+callout(1, "kda_output-fp8", .16, .60)
 callout(1, "attention_qkv-fp8", .47, .49)
-callout(1, "kda_convolution-fp4", .81, .59)
+callout(1, "kda_convolution-fp4", .80, .59)
 fig.savefig(here / "performance.pdf", metadata={"CreationDate": None})
+
+template = (here / "explorer.template.html").read_text(encoding="utf-8")
+payload = json.dumps(records, separators=(",", ":")).replace("<", r"\u003c")
+(here / "figure2.html").write_text(template.replace("/*DATA*/[]", payload), encoding="utf-8")

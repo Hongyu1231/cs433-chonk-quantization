@@ -43,11 +43,12 @@ to 256.88 tokens/s. Median time to first token changes little
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\columnwidth]{performance.pdf}
-\caption{All 36 variants relative to BF16. The upper left favors
-lower WikiText-2 loss and higher throughput (top) or greater peak
-GPU memory savings (bottom). The dotted line marks unchanged loss.
-The horizontal scale is linear within $\pm0.1$ and logarithmic beyond
-in the displayed units.}
+\caption{Each marker denotes one weight group and format relative
+to BF16. The upper left favors lower loss and faster generation
+(top) or greater memory savings (bottom). The loss axis is linear
+within $\pm0.1$ and logarithmic beyond in the displayed units.
+To identify individual weight groups, download \texttt{figure2.html}
+from the repository README and open it in a browser.}
 \label{fig:tradeoff}
 \end{figure}
 

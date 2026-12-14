@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chonk 120B · Figure 2 | Weight groups</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#172e40;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:26px 3%}header{border-top:4px solid #163b52;padding-top:15px}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.18;margin:7px 0}
+small{color:#3f6276;font-weight:700;letter-spacing:.12em}p{color:#415e70;margin:7px 0 16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(344px,1fr);gap:16px}
+article,aside{background:white;border:1px solid #d4dfe6;border-radius:12px;padding:16px;min-width:0}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select{color:inherit;background:white;border:1px solid #c0d1db;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{background:#eaf3f7}button[aria-pressed=true]{background:#143a51;color:white}
+select{max-width:100%;font:14px monospace;padding:9px}svg{display:block;width:100%;font:12px system-ui;fill:#385567;touch-action:pan-y}
+h2{font:600 18px monospace;overflow-wrap:anywhere;margin:4px 0 10px}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:7px 3px;border-bottom:1px solid #e0e8ef}td:first-child,th:first-child{text-align:left}
+.blue{color:#006697}.orange{color:#ae3b08}#near{min-height:78px;margin:10px 0}#near button{font:12px monospace;padding:5px;margin:2px}
+aside p,footer{font-size:13px;color:#476273}footer{margin:14px 0}#rows{max-height:255px;overflow:auto;margin-top:8px}
+#rows button{display:flex;width:100%;justify-content:space-between;font:13px monospace;border:0;border-bottom:1px solid #edf1f5;padding:7px}
+#rows button[aria-pressed=true]{background:#dceef5;color:#103951}#clear{margin-left:auto}
+@media(max-width:850px){.layout{grid-template-columns:1fr}article,aside{padding:10px}main{padding:16px 2%}button{font-size:13px}}
+</style></head><body><main>
+<header><small>CS-433 &nbsp; / &nbsp; CHONK 120B &nbsp; / &nbsp; FIGURE 2</small>
+<h1>Serving performance and quality by weight group</h1>
+<p>Compare 18 weight groups against BF16. Move over a point to inspect it, or click to pin both formats. Select a group to separate overlapping points.</p></header>
+<div class="layout"><article>
+<nav><button data-f="All" aria-pressed="true">Both</button><button data-f="FP8" class="blue">● FP8</button><button data-f="MXFP4" class="orange">▲ MXFP4</button><button id="clear">Reset</button></nav>
+<nav style="margin-top:10px"><select id="pick" aria-label="Weight group"><option value="">All weight groups</option></select><span id="count"></span></nav>
+<div id="plots"></div>
+<div id="near"></div>
+</article><aside>
+<small id="state">EXAMPLE GROUP</small><h2 id="name"></h2>
+<table><thead><tr><th>Metric</th><th class="blue">● FP8</th><th class="orange">▲ MXFP4</th></tr></thead><tbody id="metrics"></tbody></table>
+<p>Each column uses its own same-job BF16 control for serving. The table always shows both formats.</p>
+<small>WEIGHT GROUPS</small>
+<div id="rows"></div></aside></div>
+<footer>Upper left is preferable. ΔNLL = variant − BF16 on WikiText-2. The x-axis is linear within ±0.1 and logarithmic beyond, in units of 10⁻³ nats/token. Rates are medians of three runs. Peak memory includes the KV cache. GB = 10⁹ bytes. Blue circles denote FP8, orange triangles denote MXFP4.<br>Source: report/data/grouped-member3-results.json · 19 Clariden jobs · 264,526 scored tokens</footer>
+</main><script>
+const data=[{"group":"moe_shared_input","fmt":"FP8","loss":0.13710340037587088,"speed":-23.00731963887498,"saved":1.7328215482239284,"job":"4154081","rate":255.05757429054927,"control":331.2750940663866,"peak":92.88286208,"refPeak":94.520737792,"size":216.000570992},{"group":"moe_shared_input","fmt":"MXFP4","loss":2.9296930346587313,"speed":-19.54782409141521,"saved":1.7572274855228498,"job":"4154081","rate":266.51802141961906,"control":331.2750940663866,"peak":92.859793408,"refPeak":94.520737792,"size":215.748843152},{"group":"moe_shared_output","fmt":"FP8","loss":0.08400351715720511,"speed":1.4775341837487188,"saved":1.761176483635929,"job":"4143910","rate":225.27951437510032,"control":221.99939739093313,"peak":92.881813504,"refPeak":94.546952192,"size":216.268875392},{"group":"moe_shared_output","fmt":"MXFP4","loss":1.833090604961063,"speed":43.790856250578614,"saved":1.7800303880577295,"job":"4143910","rate":319.2148343795474,"control":221.99939739093313,"peak":92.863987712,"refPeak":94.546952192,"size":216.143011472},{"group":"moe_router","fmt":"FP8","loss":0.49762857805135674,"speed":24.569355071353314,"saved":1.7574186113512025,"job":"4167797","rate":302.13402839791195,"control":242.5428214064764,"peak":92.96674816,"refPeak":94.629789696,"size":216.501405872},{"group":"moe_router","fmt":"MXFP4","loss":4.707207613559916,"speed":25.388243588368976,"saved":1.8305520466281089,"job":"4167797","rate":304.1201837112554,"control":242.5428214064764,"peak":92.897542144,"refPeak":94.629789696,"size":216.484624016},{"group":"moe_latent_down","fmt":"FP8","loss":0.16975242484429387,"speed":-12.572540106104524,"saved":1.7484107877833166,"job":"4155979","rate":203.2816122559858,"control":232.51460411030394,"peak":92.865036288,"refPeak":94.517592064,"size":216.286762352},{"group":"moe_latent_down","fmt":"MXFP4","loss":3.6833936515048293,"speed":19.180846618792113,"saved":1.796114889226641,"job":"4155979","rate":277.112873690993,"control":232.51460411030394,"peak":92.81994752,"refPeak":94.517592064,"size":216.16928936},{"group":"moe_expert_input","fmt":"FP8","loss":0.21541174511297,"speed":-62.28354389906844,"saved":0.012359828310759546,"job":"4168461","rate":92.95868847532681,"control":246.46718723138682,"peak":93.309632512,"refPeak":93.321166848,"size":147.851253392},{"group":"moe_expert_input","fmt":"MXFP4","loss":2.610030565250776,"speed":-46.808316963541564,"saved":1.7793752218672299,"job":"4167799","rate":158.24571655239387,"control":297.5008638924429,"peak":92.84091904,"refPeak":94.522834944,"size":115.630089872},{"group":"moe_expert_output","fmt":"FP8","loss":0.1202183511652688,"speed":-23.326141409161295,"saved":0.029214139643585213,"job":"4168461","rate":188.9759026106112,"control":246.46718723138682,"peak":93.293903872,"refPeak":93.321166848,"size":182.194216592},{"group":"moe_expert_output","fmt":"MXFP4","loss":1.5706193657021306,"speed":-39.73216060361343,"saved":1.7915779197728021,"job":"4167799","rate":179.29734285356008,"control":297.5008638924429,"peak":92.829384704,"refPeak":94.522834944,"size":166.083634832},{"group":"moe_latent_up","fmt":"FP8","loss":0.15201872422010432,"speed":-24.94435478758108,"saved":1.7757123368196903,"job":"4155980","rate":216.51509661723034,"control":288.4727671109343,"peak":92.86189056,"refPeak":94.540660736,"size":216.286762352},{"group":"moe_latent_up","fmt":"MXFP4","loss":2.0656679397588196,"speed":-4.297339444855563,"saved":1.8178591630527596,"job":"4155980","rate":276.0761131022098,"control":288.4727671109343,"peak":92.822044672,"refPeak":94.540660736,"size":216.16928936},{"group":"attention_qkv","fmt":"FP8","loss":0.11851647206650995,"speed":14.099950411723094,"saved":0.48526785212810175,"job":"4131827","rate":256.8793576251196,"control":225.13538060111793,"peak":92.894396416,"refPeak":93.347381248,"size":216.325288112},{"group":"attention_qkv","fmt":"MXFP4","loss":2.144251160809185,"speed":-1.876861115871442,"saved":1.7967259660174761,"job":"4143897","rate":231.22164309704917,"control":235.64436047046323,"peak":92.845113344,"refPeak":94.543806464,"size":216.225887888},{"group":"attention_output","fmt":"FP8","loss":0.014076335492774206,"speed":2.8606624048847618,"saved":1.7351365144169462,"job":"4152874","rate":253.2851674282678,"control":246.24104250007196,"peak":92.875522048,"refPeak":94.515494912,"size":216.395918672},{"group":"attention_output","fmt":"MXFP4","loss":1.7344565111701016,"speed":-4.584205595218538,"saved":1.7684191841308206,"job":"4152874","rate":234.9528468520592,"control":246.24104250007196,"peak":92.844064768,"refPeak":94.515494912,"size":216.329651856},{"group":"attention_gate","fmt":"FP8","loss":0.0414269221407082,"speed":7.755120327293108,"saved":1.7764471057884146,"job":"4155978","rate":252.01574512190413,"control":233.87820862381005,"peak":92.880764928,"refPeak":94.56058368,"size":216.395918672},{"group":"attention_gate","fmt":"MXFP4","loss":0.9866980807688996,"speed":34.633873561872065,"saved":1.7831004657351879,"job":"4155978","rate":314.8792916873518,"control":233.87820862381005,"peak":92.874473472,"refPeak":94.56058368,"size":216.329651856},{"group":"kda_qkv","fmt":"FP8","loss":0.08240130143932767,"speed":3.419239044308009,"saved":0.0572982203846939,"job":"4168451","rate":227.74920782008053,"control":220.2193807696706,"peak":93.278175232,"refPeak":93.331652608,"size":215.342881232},{"group":"kda_qkv","fmt":"MXFP4","loss":4.0954296888955355,"speed":9.131019956824659,"saved":0.048310264245909895,"job":"4168451","rate":240.3276563765449,"control":220.2193807696706,"peak":93.28656384,"refPeak":93.331652608,"size":214.782625424},{"group":"kda_beta","fmt":"FP8","loss":0.03767876519433777,"speed":1.7022055813556758,"saved":0.026969625459327684,"job":"4168453","rate":234.13150764283662,"control":230.21281230282213,"peak":93.28656384,"refPeak":93.311729664,"size":216.534072352},{"group":"kda_beta","fmt":"MXFP4","loss":0.05856119092162437,"speed":0.32504120788818813,"saved":0.03708323500657418,"job":"4168453","rate":230.96109880864458,"control":230.21281230282213,"peak":93.277126656,"refPeak":93.311729664,"size":216.53261064},{"group":"kda_decay_input","fmt":"FP8","loss":0.16424157973760067,"speed":-4.492923965535011,"saved":0.016855637086898856,"job":"4168457","rate":236.5533471230009,"control":247.6814880581597,"peak":93.298098176,"refPeak":93.313826816,"size":216.522961952},{"group":"kda_decay_input","fmt":"MXFP4","loss":0.11691819555337268,"speed":-6.13983007050698,"saved":0.022474182782528107,"job":"4168457","rate":232.47426557528564,"control":247.6814880581597,"peak":93.292855296,"refPeak":93.313826816,"size":216.51629224},{"group":"kda_decay_output","fmt":"FP8","loss":0.04633262826803097,"speed":-24.82688622069538,"saved":0.014604936468531893,"job":"4168459","rate":229.640910762368,"control":305.4827706572783,"peak":93.321166848,"refPeak":93.334798336,"size":216.522961952},{"group":"kda_decay_output","fmt":"MXFP4","loss":0.18810696653748238,"speed":-16.24038199110872,"saved":0.04156789610272327,"job":"4168459","rate":255.87120178551373,"control":305.4827706572783,"peak":93.296001024,"refPeak":93.334798336,"size":216.51629224},{"group":"kda_gate_input","fmt":"FP8","loss":0.08022934930451697,"speed":-7.686882770458037,"saved":1.7383490675925928,"job":"4166569","rate":208.4995659163019,"control":225.86125587965526,"peak":92.878667776,"refPeak":94.521786368,"size":216.522961952},{"group":"kda_gate_input","fmt":"MXFP4","loss":0.34409553238901047,"speed":-7.389978094896287,"saved":1.7660827795835443,"job":"4166569","rate":209.1701585452911,"control":225.86125587965526,"peak":92.852453376,"refPeak":94.521786368,"size":216.51629224},{"group":"kda_gate_output","fmt":"FP8","loss":0.0032576066721912156,"speed":1.9412004936878002,"saved":1.7576933739950062,"job":"4166571","rate":206.19189971295322,"control":202.26552043177145,"peak":92.89334784,"refPeak":94.5553408,"size":216.522961952},{"group":"kda_gate_output","fmt":"MXFP4","loss":0.12348077168700122,"speed":1.599499984837749,"saved":1.7953978375381152,"job":"4166571","rate":205.5007574004096,"control":202.26552043177145,"peak":92.857696256,"refPeak":94.5553408,"size":216.51629224},{"group":"kda_output","fmt":"FP8","loss":-0.07114139500274952,"speed":-23.752782106650884,"saved":1.7846051464063928,"job":"4154082","rate":248.2189151551292,"control":325.54488152253066,"peak":92.852453376,"refPeak":94.53961216,"size":216.139080272},{"group":"kda_output","fmt":"MXFP4","loss":4.141002926508097,"speed":-27.182815222213918,"saved":1.8112244897959262,"job":"4154082","rate":237.05261791288592,"control":325.54488152253066,"peak":92.827287552,"refPeak":94.53961216,"size":215.952328336},{"group":"kda_convolution","fmt":"FP8","loss":0.32792066333020564,"speed":37.388866133905616,"saved":1.7383876371462548,"job":"4167795","rate":338.8116185673236,"control":246.60776968426387,"peak":92.876570624,"refPeak":94.519689216,"size":216.53585696},{"group":"kda_convolution","fmt":"MXFP4","loss":10.099638984397474,"speed":-3.0310469847211308,"saved":1.7328407716799332,"job":"4167795","rate":239.13297231716095,"control":246.60776968426387,"peak":92.881813504,"refPeak":94.519689216,"size":216.535513232}];
+const $=id=>document.getElementById(id);
+const groups=[...new Set(data.map(d=>d.group))].sort();
+const colors={FP8:'#006697',MXFP4:'#bd460d'};
+const fields=[['ΔNLL (×10⁻³)','loss',4],['Throughput change','speed',2],['Peak memory saved','saved',2],
+ ['Output (tokens/s)','rate',2],['BF16 (tokens/s)','control',2],['Peak GPU (GB)','peak',3],['BF16 peak (GB)','refPeak',3],['Weights (GB)','size',3],['Slurm job','job']];
+let format='All',pin='',hover='',marks=[];
+function details(group){
+ $('state').textContent=pin?'PINNED GROUP':hover?'SELECTED POINT':'EXAMPLE GROUP';
+ $('name').textContent=group;
+ const pair=['FP8','MXFP4'].map(f=>data.find(d=>d.group===group&&d.fmt===f));
+ $('metrics').innerHTML=fields.map(([label,k,n])=>'<tr><td>'+label+'</td>'+pair.map(d=>{
+  const t=k==='job'?d.job:(k==='speed'&&d[k]>0?'+':'')+d[k].toFixed(n)+(['speed','saved'].includes(k)?'%':'');
+  return '<td>'+t+'</td>'}).join('')+'</tr>').join('');
+}
+function focus(){
+ const g=pin||hover;
+ for(const m of marks){
+  const active=m.d.group===g;
+  m.el.style.opacity=g && !active ? .12 : 1;
+  m.el.setAttribute('stroke',active?'#102c41':'white');
+  m.el.setAttribute('stroke-width',active?1.7:.7);
+  if(active)m.el.parentNode.append(m.el);
+ }
+ details(g||'attention_qkv');
+}
+function select(g){
+ document.querySelectorAll('.hint').forEach(el=>el.remove());pin=g;hover='';$('pick').value=g;
+ for(const b of $('rows').children)b.setAttribute('aria-pressed',b.dataset.g===g);
+ focus();$('near').textContent=g?'Pinned '+g+'. Choose another group or reset to see all points.':'Hover or tap to list nearby points here.';
+}
+for(const g of groups){
+ $('pick').add(new Option(g,g));
+ const b=document.createElement('button');b.dataset.g=g;b.textContent=g;b.onclick=()=>select(g);$('rows').append(b);
+}
+$('pick').onchange=e=>select(e.target.value);
+const transform=x=>Math.sign(x)*(Math.abs(x)<=.1?5*Math.abs(x):.5+Math.log10(Math.abs(x)/.1));
+function draw(){
+ const shown=data.filter(d=>format==='All'||format===d.fmt);
+ $('count').textContent=shown.length+' variants';
+ $('plots').replaceChildren();marks=[];
+ const W=Math.max(310,$('plots').clientWidth),H=258,L=57,R=W-16,T=15,B=204;
+ const X=v=>L+(R-L)*(transform(v)-transform(-.11))/(transform(13)-transform(-.11));
+ for(const [k,title,lo,hi,ticks] of [['speed','Throughput change (%)',-70,52,[-60,-40,-20,0,20,40]],['saved','Peak GPU memory savings (%)',-.12,2.05,[0,.5,1,1.5,2]]]){
+  const Y=v=>B-(B-T)*(v-lo)/(hi-lo);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox',[0,0,W,H].join(' '));svg.setAttribute('aria-label',title+' versus ΔNLL');
+  $('plots').append(svg);
+  function item(tag,attr,txt){
+   const el=document.createElementNS(svg.namespaceURI,tag);
+   for(const a in attr)el.setAttribute(a,attr[a]);
+   if(txt!==undefined)el.textContent=txt;svg.append(el);return el;
+  }
+  for(const t of ticks){
+   item('line',{x1:L,x2:R,y1:Y(t),y2:Y(t),stroke:t?'#e0e9ef':'#778f9f'});
+   item('text',{x:L-8,y:Y(t)+4,'text-anchor':'end'},t);
+  }
+  for(const t of [-.1,0,.1,.3,1,3,10]){
+   item('line',{x1:X(t),x2:X(t),y1:T,y2:B,stroke:t?'#eff3f6':'#66869b','stroke-dasharray':t?'0':'3 3'});
+   item('text',{x:X(t),y:B+17,'text-anchor':'middle'},t);
+  }
+  item('text',{transform:'translate(14 110) rotate(-90)','text-anchor':'middle','font-weight':600},title);
+  item('text',{x:(R+L)/2,y:H-12,'text-anchor':'middle','font-weight':600},'ΔNLL (10⁻³ nats/token)');
+  const local=[];
+  for(const d of shown){
+   const x=X(d.loss),y=Y(d[k]);
+   const el=d.fmt==='FP8'?item('circle',{cx:x,cy:y,r:5}):item('path',{d:'M'+x+' '+(y-6)+'l6 11h-12Z'});
+   el.setAttribute('fill',colors[d.fmt]);el.style.cursor='pointer';
+   const m={el,d,x,y};marks.push(m);local.push(m);
+  }
+  function inspect(e,click){
+   const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+   const dist=m=>Math.hypot(m.x-pt.x,m.y-pt.y);
+   const hits=local.filter(m=>dist(m)<13).sort((a,b)=>dist(a)-dist(b));
+   if(!hits.length){
+    if(!pin && hover){
+     hover='';focus();document.querySelectorAll('.hint').forEach(el=>el.remove());
+    }
+    return;
+   }
+   if(click)select(hits[0].d.group);
+   else if(!pin){hover=hits[0].d.group;focus()}
+   for(const old of document.querySelectorAll('.hint'))old.remove();
+   const hit=hits[0],msg=hit.d.group+' · '+hit.d.fmt+' · '+hit.d[k].toFixed(2)+'%';
+   const hint=item('text',{class:'hint',x:0,y:0,'font-size':11,'font-weight':600,'pointer-events':'none'},msg);
+   const width=hint.getComputedTextLength()+14;
+   const hx=Math.max(1,Math.min(W-width-1,hit.x-width/2)),hy=hit.y<48?hit.y+12:hit.y-34;
+   const back=item('rect',{class:'hint',x:hx,y:hy,width,height:22,rx:4,fill:'#142f44','pointer-events':'none'});
+   hint.setAttribute('x',hx+7);hint.setAttribute('y',hy+15);hint.setAttribute('fill','white');svg.append(hint);
+   $('near').innerHTML='<b>Nearby points · '+title+'</b><br>';
+   for(const {d} of hits){
+    const b=document.createElement('button');b.style.color=colors[d.fmt];
+    b.textContent=d.group+' · '+d.fmt+' · '+d[k].toFixed(2)+'%';b.onclick=()=>select(d.group);$('near').append(b);
+   }
+  }
+  svg.onpointermove=e=>{if(!pin && e.pointerType==='mouse')inspect(e,false)};
+  svg.onpointerleave=()=>{if(!pin){hover='';focus();svg.querySelectorAll('.hint').forEach(el=>el.remove())}};
+  svg.onclick=e=>inspect(e,true);
+ }
+ focus();
+}
+function filter(f){
+ format=f;for(const b of document.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',b.dataset.f===f);
+ draw();select(pin);
+}
+for(const b of document.querySelectorAll('[data-f]'))b.onclick=()=>filter(b.dataset.f);
+$('clear').onclick=()=>{pin='';filter('All')};
+window.onresize=draw;filter('All');
+</script></body></html>

@@ -32,7 +32,14 @@ Figure 2 uses [performance.pdf](performance.pdf). Table II includes
 ## Regenerate Table II and Figure 2
 
 This optional step uses only the [published results](../data/grouped-member3-results.json).
-It overwrites the two generated files above. Run from
+It overwrites `performance.pdf`, `sections/performance_rows.tex` and
+[figure2.html](figure2.html). Keep [explorer.template.html](explorer.template.html)
+next to the script. The HTML embeds all 36 measurements and works offline.
+On GitHub, select **Download raw file** for [figure2.html](figure2.html) and open the saved file in a browser. Select
+a group to highlight both formats, or click a cluster and choose a nearby
+point from the list below the charts. No server or extra package is needed.
+
+Run from
 `experiments/chonk_quantization/report/latex/` in a Python environment with
 Matplotlib. Tested with Python 3.11.3, Matplotlib 3.10.7 and Tectonic 0.17.0.
 
