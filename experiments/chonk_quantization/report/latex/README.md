@@ -35,7 +35,7 @@ This optional step uses only the [published results](../data/grouped-member3-res
 It overwrites `performance.pdf`, `sections/performance_rows.tex` and
 [figure2.html](figure2.html). Keep [explorer.template.html](explorer.template.html)
 next to the script. The HTML embeds all 36 measurements and works offline.
-On GitHub, select **Download raw file** for [figure2.html](figure2.html) and open the saved file in a browser. Select
+[Explore Figure 2 online](https://hongyu1231.github.io/cs433-chonk-quantization/experiments/chonk_quantization/report/latex/figure2.html). For offline use, select **Download raw file** on [GitHub](https://github.com/Hongyu1231/cs433-chonk-quantization/blob/d13e103e0a33ed1037392a592b691315261a1a23/experiments/chonk_quantization/report/latex/figure2.html) and open the saved file in a browser. Select
 a group to highlight both formats, or click a cluster and choose a nearby
 point from the list below the charts. No server or extra package is needed.
 

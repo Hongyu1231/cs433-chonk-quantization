@@ -3,8 +3,8 @@
 **Report:** [`report/latex/main.pdf`](report/latex/main.pdf)
 (LaTeX source in [`report/latex/`](report/latex/)).
 
-[Interactive Figure 2](report/latex/figure2.html) compares all 18 weight groups.
-Select **Download raw file** on GitHub and open the saved HTML in your browser.
+[Interactive Figure 2](https://hongyu1231.github.io/cs433-chonk-quantization/experiments/chonk_quantization/report/latex/figure2.html) compares all 18 weight groups.
+For offline use, open [figure2.html](https://github.com/Hongyu1231/cs433-chonk-quantization/blob/d13e103e0a33ed1037392a592b691315261a1a23/experiments/chonk_quantization/report/latex/figure2.html) on GitHub, select **Download raw file** and open the saved file in your browser.
 See the [interaction guide](../../README.md#interactive-figure-2) for overlapping points.
 
 We quantize each of the 18 weight groups of Chonk, a 120B hybrid KDA + MoE
