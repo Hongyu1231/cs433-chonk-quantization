@@ -24,8 +24,8 @@ two by loss increase at both precisions.
 \centering
 \includegraphics[width=\columnwidth]{chonk-wikitext2-quality-20261208.png}
 \caption{Change in mean token NLL relative to the grouped BF16 control, in
-nats/token. Positive values indicate higher loss. KDA convolution has the
-largest MXFP4 increase, and the MoE router is sensitive at both precisions.
-Daggers identify variants dequantized to BF16 at load time for scoring.}
+nats/token. Colors saturate at 0 and 0.01, and cell labels show measured
+values. KDA convolution has the largest MXFP4 increase. Daggers identify
+variants dequantized to BF16 at load time for scoring.}
 \label{fig:quality}
 \end{figure}

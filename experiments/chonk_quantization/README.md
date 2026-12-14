@@ -216,13 +216,12 @@ Integer rendering fails even if a candidate config's status is manually changed.
 
 ## Git and local environment
 
-The current private fork is `https://github.com/Hongyu1231/apertus2_experiments_cs433`.
-`origin` points there; `upstream` points at `swiss-ai/apertus2_experiments`.
-All upstream history was cloned. The setup, benchmark adapters and English team
-templates were developed on `eval-kda-120b-chonk` and then merged into the fork's
-`main` branch. The merge preserves main's generic inference examples and the tested Chonk
-Spellbook/container pins. Git history identifies the published source; the
-benchmark's frozen source snapshot identifies the earlier code actually executed.
+The project repository is [cs433-chonk-quantization](https://github.com/Hongyu1231/cs433-chonk-quantization).
+The setup, benchmark adapters and English team templates were developed in the
+original fork from the Swiss AI `eval-kda-120b-chonk` branch. The project retains
+the inference examples and tested Chonk Spellbook and container pins. The
+benchmark's frozen source snapshot identifies the code executed for the earlier
+run.
 
 Local Python 3.13.5 and the unchanged lock are installed in `.venv`. Tooling (`uv`,
 Ruff, ty) is isolated in ignored `.deps/tools`. The current checkout supports:
