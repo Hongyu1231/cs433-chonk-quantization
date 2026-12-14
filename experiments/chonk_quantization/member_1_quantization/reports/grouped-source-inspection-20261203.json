@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "inspection": "headers_only",
+  "source": "/capstor/store/cscs/swissai/infra01/apertus_checkpoints/v2/hf/chonk/pretraining/base_model/base-iter-0059604",
+  "source_index_sha256": "69bb4ab687efae8d12a3ca736a3474b0c50b99533ca4f1f35bd146d01936d740",
+  "source_tensor_bytes": 216537179792,
+  "preserved_tensor_count": 365,
+  "groups": {
+    "moe_shared_input": {
+      "count": 78,
+      "source_bytes": 1073479680,
+      "fp8_bytes": 536870880,
+      "fp4_bytes": 285143040,
+      "shapes": [
+        [
+          1920,
+          3584
+        ]
+      ]
+    },
+    "moe_shared_output": {
+      "count": 39,
+      "source_bytes": 536739840,
+      "fp8_bytes": 268435440,
+      "fp4_bytes": 142571520,
+      "shapes": [
+        [
+          3584,
+          1920
+        ]
+      ]
+    },
+    "moe_router": {
+      "count": 39,
+      "source_bytes": 71565312,
+      "fp8_bytes": 35791392,
+      "fp4_bytes": 19009536,
+      "shapes": [
+        [
+          256,
+          3584
+        ]
+      ]
+    },
+    "moe_latent_down": {
+      "count": 39,
+      "source_bytes": 500957184,
+      "fp8_bytes": 250539744,
+      "fp4_bytes": 133066752,
+      "shapes": [
+        [
+          1792,
+          3584
+        ]
+      ]
+    },
+    "moe_expert_input": {
+      "count": 19968,
+      "source_bytes": 137405399040,
+      "fp8_bytes": 68719472640,
+      "fp4_bytes": 36498309120,
+      "shapes": [
+        [
+          1920,
+          1792
+        ]
+      ]
+    },
+    "moe_expert_output": {
+      "count": 9984,
+      "source_bytes": 68702699520,
+      "fp8_bytes": 34359736320,
+      "fp4_bytes": 18249154560,
+      "shapes": [
+        [
+          1792,
+          1920
+        ]
+      ]
+    },
+    "moe_latent_up": {
+      "count": 39,
+      "source_bytes": 500957184,
+      "fp8_bytes": 250539744,
+      "fp4_bytes": 133066752,
+      "shapes": [
+        [
+          3584,
+          1792
+        ]
+      ]
+    },
+    "attention_qkv": {
+      "count": 33,
+      "source_bytes": 423886848,
+      "fp8_bytes": 211995168,
+      "fp4_bytes": 112594944,
+      "shapes": [
+        [
+          896,
+          3584
+        ],
+        [
+          3584,
+          3584
+        ]
+      ]
+    },
+    "attention_output": {
+      "count": 11,
+      "source_bytes": 282591232,
+      "fp8_bytes": 141330112,
+      "fp4_bytes": 75063296,
+      "shapes": [
+        [
+          3584,
+          3584
+        ]
+      ]
+    },
+    "attention_gate": {
+      "count": 11,
+      "source_bytes": 282591232,
+      "fp8_bytes": 141330112,
+      "fp4_bytes": 75063296,
+      "shapes": [
+        [
+          3584,
+          3584
+        ]
+      ]
+    },
+    "kda_qkv": {
+      "count": 93,
+      "source_bytes": 2389180416,
+      "fp8_bytes": 1194881856,
+      "fp4_bytes": 634626048,
+      "shapes": [
+        [
+          3584,
+          3584
+        ]
+      ]
+    },
+    "kda_beta": {
+      "count": 31,
+      "source_bytes": 6221824,
+      "fp8_bytes": 3114384,
+      "fp4_bytes": 1652672,
+      "shapes": [
+        [
+          28,
+          3584
+        ]
+      ]
+    },
+    "kda_decay_input": {
+      "count": 31,
+      "source_bytes": 28442624,
+      "fp8_bytes": 14224784,
+      "fp4_bytes": 7555072,
+      "shapes": [
+        [
+          128,
+          3584
+        ]
+      ]
+    },
+    "kda_decay_output": {
+      "count": 31,
+      "source_bytes": 28442624,
+      "fp8_bytes": 14224784,
+      "fp4_bytes": 7555072,
+      "shapes": [
+        [
+          3584,
+          128
+        ]
+      ]
+    },
+    "kda_gate_input": {
+      "count": 31,
+      "source_bytes": 28442624,
+      "fp8_bytes": 14224784,
+      "fp4_bytes": 7555072,
+      "shapes": [
+        [
+          128,
+          3584
+        ]
+      ]
+    },
+    "kda_gate_output": {
+      "count": 31,
+      "source_bytes": 28442624,
+      "fp8_bytes": 14224784,
+      "fp4_bytes": 7555072,
+      "shapes": [
+        [
+          3584,
+          128
+        ]
+      ]
+    },
+    "kda_output": {
+      "count": 31,
+      "source_bytes": 796393472,
+      "fp8_bytes": 398293952,
+      "fp4_bytes": 211542016,
+      "shapes": [
+        [
+          3584,
+          3584
+        ]
+      ]
+    },
+    "kda_convolution": {
+      "count": 93,
+      "source_bytes": 2666496,
+      "fp8_bytes": 1343664,
+      "fp4_bytes": 999936,
+      "shapes": [
+        [
+          3584,
+          1,
+          4
+        ]
+      ]
+    }
+  },
+  "missing_groups": [],
+  "dtype_or_shape_errors": [],
+  "estimated_unique_tensor_bytes": 379709838112,
+  "tensor_payload_read": false,
+  "weight_group_count": 18,
+  "configuration_count": 37,
+  "source_tensor_count": 30978,
+  "quantized_scope_tensor_count": 30613,
+  "full_model_export": "not_run",
+  "generation": "not_run"
+}

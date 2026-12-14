@@ -1,0 +1,860 @@
+{
+ "baseline_pooled_mean_nll": 1.4533,
+ "variants": [
+  {
+   "variant_id": "attention_gate-fp4",
+   "job": "4100915",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100915:passed"
+   ],
+   "seconds_to_healthy": 620,
+   "pooled_mean_nll": 1.4452,
+   "delta_vs_baseline": -0.0082,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is achieved by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "attention_gate-fp8",
+   "job": "4100915",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100915:passed"
+   ],
+   "seconds_to_healthy": 590,
+   "pooled_mean_nll": 1.4558,
+   "delta_vs_baseline": 0.0025,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": true,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "attention_output-fp4",
+   "job": "4100915",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100915:passed"
+   ],
+   "seconds_to_healthy": 550,
+   "pooled_mean_nll": 1.4491,
+   "delta_vs_baseline": -0.0042,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "attention_output-fp8",
+   "job": "4100915",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100915:passed"
+   ],
+   "seconds_to_healthy": 550,
+   "pooled_mean_nll": 1.4541,
+   "delta_vs_baseline": 0.0008,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": true,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "attention_qkv-fp4",
+   "job": "4100914",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100914:passed"
+   ],
+   "seconds_to_healthy": 540,
+   "pooled_mean_nll": 1.4556,
+   "delta_vs_baseline": 0.0023,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "attention_qkv-fp8",
+   "job": "4100914",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100914:passed"
+   ],
+   "seconds_to_healthy": 620,
+   "pooled_mean_nll": 1.4518,
+   "delta_vs_baseline": -0.0016,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": true,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is achieved by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "baseline-bf16",
+   "job": "4100914",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100914:passed"
+   ],
+   "seconds_to_healthy": 600,
+   "pooled_mean_nll": 1.4533,
+   "delta_vs_baseline": 0.0,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_beta-fp4",
+   "job": "4102040",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102040:passed"
+   ],
+   "seconds_to_healthy": 520,
+   "pooled_mean_nll": 1.4473,
+   "delta_vs_baseline": -0.006,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_beta-fp8",
+   "job": "4102039",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102039:passed"
+   ],
+   "seconds_to_healthy": 620,
+   "pooled_mean_nll": 1.4514,
+   "delta_vs_baseline": -0.002,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_convolution-fp4",
+   "job": "4102039",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102039:passed"
+   ],
+   "seconds_to_healthy": 530,
+   "pooled_mean_nll": 1.4684,
+   "delta_vs_baseline": 0.015,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 2,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values.\n\nQuantization is a technique used to reduce the memory footprint of a neural network by representing the weights and activations with fewer bits. This is done by mapping the original floating",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_convolution-fp8",
+   "job": "4102039",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102039:passed"
+   ],
+   "seconds_to_healthy": 630,
+   "pooled_mean_nll": 1.4469,
+   "delta_vs_baseline": -0.0064,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_decay_input-fp4",
+   "job": "4102040",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102040:passed"
+   ],
+   "seconds_to_healthy": 510,
+   "pooled_mean_nll": 1.4512,
+   "delta_vs_baseline": -0.0021,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_decay_input-fp8",
+   "job": "4102040",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102040:passed"
+   ],
+   "seconds_to_healthy": 540,
+   "pooled_mean_nll": 1.4497,
+   "delta_vs_baseline": -0.0036,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_decay_output-fp4",
+   "job": "4102447",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102447:passed"
+   ],
+   "seconds_to_healthy": 550,
+   "pooled_mean_nll": 1.4539,
+   "delta_vs_baseline": 0.0006,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_decay_output-fp8",
+   "job": "4102040",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102040:passed"
+   ],
+   "seconds_to_healthy": 540,
+   "pooled_mean_nll": 1.4539,
+   "delta_vs_baseline": 0.0006,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_gate_input-fp4",
+   "job": "4102447",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102447:passed"
+   ],
+   "seconds_to_healthy": 500,
+   "pooled_mean_nll": 1.4479,
+   "delta_vs_baseline": -0.0055,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_gate_input-fp8",
+   "job": "4102447",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102447:passed"
+   ],
+   "seconds_to_healthy": 540,
+   "pooled_mean_nll": 1.4576,
+   "delta_vs_baseline": 0.0042,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_gate_output-fp4",
+   "job": "4102447",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102447:passed"
+   ],
+   "seconds_to_healthy": 570,
+   "pooled_mean_nll": 1.4551,
+   "delta_vs_baseline": 0.0018,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_gate_output-fp8",
+   "job": "4103390",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102447:failed",
+    "4103390:passed"
+   ],
+   "seconds_to_healthy": 560,
+   "pooled_mean_nll": 1.4543,
+   "delta_vs_baseline": 0.001,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_output-fp4",
+   "job": "4103390",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102447:failed",
+    "4103390:passed"
+   ],
+   "seconds_to_healthy": 530,
+   "pooled_mean_nll": 1.4658,
+   "delta_vs_baseline": 0.0124,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes_in_range(start, end",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_output-fp8",
+   "job": "4102447",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102447:passed"
+   ],
+   "seconds_to_healthy": 630,
+   "pooled_mean_nll": 1.451,
+   "delta_vs_baseline": -0.0024,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_qkv-fp4",
+   "job": "4102039",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102039:passed"
+   ],
+   "seconds_to_healthy": 550,
+   "pooled_mean_nll": 1.4546,
+   "delta_vs_baseline": 0.0013,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 2,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the floating-point values to a smaller set of discrete values.\nQuantization is a technique used in machine learning to reduce the memory footprint of a neural network by representing the weights and activations with fewer bits. This is done by mapping the",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes_in_range(start, end",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "kda_qkv-fp8",
+   "job": "4102039",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102039:passed"
+   ],
+   "seconds_to_healthy": 570,
+   "pooled_mean_nll": 1.4562,
+   "delta_vs_baseline": 0.0028,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_expert_input-fp4",
+   "job": "4102039",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102039:passed"
+   ],
+   "seconds_to_healthy": 500,
+   "pooled_mean_nll": 1.448,
+   "delta_vs_baseline": -0.0053,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_expert_input-fp8",
+   "job": "4103104",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102040:failed",
+    "4103104:passed"
+   ],
+   "seconds_to_healthy": 910,
+   "pooled_mean_nll": 1.4503,
+   "delta_vs_baseline": -0.003,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_expert_output-fp4",
+   "job": "4102040",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102040:passed"
+   ],
+   "seconds_to_healthy": 550,
+   "pooled_mean_nll": 1.454,
+   "delta_vs_baseline": 0.0007,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_expert_output-fp8",
+   "job": "4103104",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102040:failed",
+    "4103104:passed"
+   ],
+   "seconds_to_healthy": 820,
+   "pooled_mean_nll": 1.4497,
+   "delta_vs_baseline": -0.0036,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_latent_down-fp4",
+   "job": "4100914",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100914:passed"
+   ],
+   "seconds_to_healthy": 530,
+   "pooled_mean_nll": 1.4521,
+   "delta_vs_baseline": -0.0012,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 2,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " storing the weights and activations in a lower bit-width format. This can be done by quantizing the weights and activations to a lower bit-width format, such as 8-bit or 16-bit, instead of the standard 32-bit format. This can significantly reduce the memory",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_latent_down-fp8",
+   "job": "4100914",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100914:passed"
+   ],
+   "seconds_to_healthy": 530,
+   "pooled_mean_nll": 1.4489,
+   "delta_vs_baseline": -0.0044,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": true,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_latent_up-fp4",
+   "job": "4100915",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100915:passed"
+   ],
+   "seconds_to_healthy": 570,
+   "pooled_mean_nll": 1.4474,
+   "delta_vs_baseline": -0.0059,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " storing the weights and activations in a lower bit-width format. This can be done by quantizing the weights and activations to a lower bit-width format, such as 8-bit or 16-bit, instead of the standard 32-bit or 64-bit format.",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_latent_up-fp8",
+   "job": "4100915",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100915:passed"
+   ],
+   "seconds_to_healthy": 630,
+   "pooled_mean_nll": 1.4466,
+   "delta_vs_baseline": -0.0068,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": true,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is achieved by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_router-fp4",
+   "job": "4102039",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102039:passed"
+   ],
+   "seconds_to_healthy": 540,
+   "pooled_mean_nll": 1.4496,
+   "delta_vs_baseline": -0.0037,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " storing the weights and activations in a lower precision format. This is especially useful for deployment on devices with limited memory, such as mobile phones or embedded systems.\n\nQuantization can be performed in two ways:\n\n- Post-training quantization: This is the most common approach, where the model is first trained in",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_router-fp8",
+   "job": "4102039",
+   "status": "passed",
+   "runtime_path": "dequantize_on_load_bf16",
+   "attempts": [
+    "4102039:passed"
+   ],
+   "seconds_to_healthy": 530,
+   "pooled_mean_nll": 1.4513,
+   "delta_vs_baseline": -0.002,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_shared_input-fp4",
+   "job": "4100914",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100914:passed"
+   ],
+   "seconds_to_healthy": 530,
+   "pooled_mean_nll": 1.4567,
+   "delta_vs_baseline": 0.0034,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 2,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " storing the weights and activations in a lower bitwidth. This is done by scaling the weights and activations to a smaller range and then rounding them to the nearest integer. Quantization can be done in a variety of ways, but the most common is to use 8-bit integers. This reduces the memory footprint",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_shared_input-fp8",
+   "job": "4100914",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100914:passed"
+   ],
+   "seconds_to_healthy": 550,
+   "pooled_mean_nll": 1.4494,
+   "delta_vs_baseline": -0.0039,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 3,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": true,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is achieved by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  },
+  {
+   "variant_id": "moe_shared_output-fp4",
+   "job": "4100915",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100915:passed"
+   ],
+   "seconds_to_healthy": 550,
+   "pooled_mean_nll": 1.4534,
+   "delta_vs_baseline": 0.0,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 1,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": false,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is achieved by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, significantly reducing the storage and computational requirements.\n\nThe",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'I am fine, thank you.'\nFrench: 'Je vais bien, merci.'\nTrans"
+   ]
+  },
+  {
+   "variant_id": "moe_shared_output-fp8",
+   "job": "4100915",
+   "status": "passed",
+   "runtime_path": "native",
+   "attempts": [
+    "4100915:passed"
+   ],
+   "seconds_to_healthy": 590,
+   "pooled_mean_nll": 1.4498,
+   "delta_vs_baseline": -0.0035,
+   "scored_tokens": 199,
+   "token_ids_identical": true,
+   "greedy_identical_to_baseline": 4,
+   "greedy_prompts": 4,
+   "fp8_shim_needed": true,
+   "generations": [
+    " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is",
+    " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4",
+    "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return",
+    " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+   ]
+  }
+ ]
+}

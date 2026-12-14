@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "job_id": "4131827",
+  "state": "COMPLETED",
+  "elapsed_seconds": 1914,
+  "archive_status": "pending",
+  "source": "Clariden sacct output, pilot summary excerpts, and FP8 server log excerpt",
+  "variants": [
+    {
+      "variant_id": "baseline-bf16",
+      "artifact_id": "chonk-c741618e722b-baseline-bf16-19aa89d2",
+      "runtime_path": "native",
+      "n_repetitions": 3,
+      "output_tokens_per_second": 225.13538060111793,
+      "ttft_p50_ms": 1080.4425095002443,
+      "e2e_p50_ms": 4549.102689499705,
+      "peak_gpu_memory_gb": 93.347381248
+    },
+    {
+      "variant_id": "attention_qkv-fp8",
+      "artifact_id": "chonk-c741618e722b-attention_qkv-fp8-19aa89d2",
+      "runtime_path": "native",
+      "fp8_shim": true,
+      "attention_linear_kernel": null,
+      "n_repetitions": 3,
+      "output_tokens_per_second": 256.8793576251196,
+      "ttft_p50_ms": 1075.284518999979,
+      "e2e_p50_ms": 3944.9853114992948,
+      "peak_gpu_memory_gb": 92.894396416
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "job": "4167818",
+  "source_git_commit": "e439687d80f180cb47af4f3942a71474a9495700",
+  "archive_sha256": "57639b4ae8acb2874bede4cde63c9787f9085693ab3dc8625e68f0035b0a58fc",
+  "runtime_versions": {
+    "vllm": "0.28.0+apertus2.200556e64",
+    "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+    "compressed-tensors": "0.17.0"
+  },
+  "native_profile": "kda_decay_output",
+  "native_shim_sha256": {
+    "sitecustomize.py": "a03f1883558c658b1c25a9ffef8169adaed9d2073738c16b6037245330e7713d"
+  },
+  "variants": [
+    {
+      "variant_id": "baseline-bf16",
+      "artifact_id": "chonk-c741618e722b-baseline-bf16-19aa89d2",
+      "artifact_manifest_sha256": "aeb21d099a1054bae09229c6f04638650346060d4eb3b9cdd938a227c886b05e",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "d5e77eccd909d6d676e5e393f78c151f4b252f6ebfd607d8d67800664550cf9f",
+      "smoke_json_sha256": "0216eb2314c4a9e51cdf839098898a860c01a58730c6a856320e538fb1bb670d"
+    },
+    {
+      "variant_id": "kda_decay_output-fp8",
+      "artifact_id": "chonk-c741618e722b-kda_decay_output-fp8-19aa89d2",
+      "artifact_manifest_sha256": "2141e36efec788d46779ea33f7d4e504e1d4ae07c1617a61cad25092253d897a",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "36d94ff2c2b67d18c09178f6966a127249b55049e5bd4ad6916537b7694e34e7",
+      "smoke_json_sha256": "3fef90a0ec8504e01e31d1b9086b2bec0fcfd04da594e31c866e35b0d1b4332c"
+    },
+    {
+      "variant_id": "kda_decay_output-fp4",
+      "artifact_id": "chonk-c741618e722b-kda_decay_output-fp4-19aa89d2",
+      "artifact_manifest_sha256": "b7b9f6046c1f4602347e64019c547dbac77f6e76f58bebfcc25f46a95af28713",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": "MarlinMxFp4LinearKernel",
+      "server_log_sha256": "9475fe6e17c40e0c87696d1f7c431a84b64d6c451c36901fc6a2d40817d8f570",
+      "smoke_json_sha256": "c9b919ae8928db8bf7daeee1cf4eea58a61de9e2b5dfc6cb07dcc0a9fb9b22d9"
+    }
+  ]
+}

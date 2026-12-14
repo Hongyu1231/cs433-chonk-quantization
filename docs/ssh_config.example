@@ -1,0 +1,19 @@
+# Safe CSCS SSH template. Replace <CSCS_USERNAME> locally before use.
+# Keep a filled-in copy as ssh_config.local (Git-ignored) and connect using the
+# host aliases below.
+# This file contains no private key material. Keep the private key at
+# ~/.ssh/cscs-key on the client and keep the CSCS-issued certificate beside it
+# as ~/.ssh/cscs-key-cert.pub.
+
+Host ela
+    HostName ela.cscs.ch
+    User <CSCS_USERNAME>
+    IdentityFile ~/.ssh/cscs-key
+    IdentitiesOnly yes
+
+Host clariden
+    HostName clariden.alps.cscs.ch
+    User <CSCS_USERNAME>
+    ProxyJump ela
+    IdentityFile ~/.ssh/cscs-key
+    IdentitiesOnly yes

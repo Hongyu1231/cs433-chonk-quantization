@@ -1,0 +1,32 @@
+schema_version: 1
+quality_config_id: chonk-wikitext2-validation-v1
+scope: benchmark
+dataset:
+  name: Salesforce/wikitext
+  revision: b08601e04326c79dfdd32d625aee71d232d685c3
+  subset: wikitext-2-raw-v1
+  split: validation
+  shard: wikitext-2-raw-v1/validation-00000-of-00001.parquet
+  source_sha256: 204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c
+  selection: all articles in source order, starting at each level-one heading
+  layout: wikitext_articles
+  document_limit: null
+  expected_document_count: 60
+  expected_scored_tokens: 264526
+tokenizer:
+  revision: base-iter-0059604
+  sha256: c85903769250eaa7553d83f13a2e2bf96866e76b320a581210d4bfddf820b020
+  add_special_tokens: false
+tokenization:
+  normalization: tokenizer_only
+  server_context_length: 4096
+  context_length: 4095
+  stride: 2048
+  padding: none
+  target_mask: each_document_token_after_first_once
+calibration_isolation:
+  method: no_calibration
+likelihood:
+  backend: vllm_prompt_logprobs
+  unit: natural_log_nll_per_token
+  reduction: token_weighted_microaverage

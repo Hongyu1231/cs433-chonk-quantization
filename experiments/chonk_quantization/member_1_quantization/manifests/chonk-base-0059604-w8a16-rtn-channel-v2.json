@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "validated",
+  "artifact_id": "chonk-base-0059604-w8a16-rtn-channel-v2",
+  "variant_id": "int8",
+  "artifact_kind": "hf",
+  "checkpoint": {
+    "path": "/capstor/store/cscs/swissai/infra01/users/hongyuchen/cs433/chonk_quantization/artifacts/chonk-base-0059604-w8a16-rtn-channel-v2/weights",
+    "index_sha256": "88369d2727fcad757f3a5f0d1ae7130973230501b2a0d1664f6ec4a7e351b243",
+    "shards_manifest_path": "/capstor/store/cscs/swissai/infra01/users/hongyuchen/cs433/chonk_quantization/artifacts/chonk-base-0059604-w8a16-rtn-channel-v2/inventory.json"
+  },
+  "source_checkpoint": {
+    "artifact_id": "hf-bf16-base-0059604-v1",
+    "path": "/capstor/store/cscs/swissai/infra01/apertus_checkpoints/v2/hf/chonk/pretraining/base_model/base-iter-0059604",
+    "revision": "base-iter-0059604",
+    "consumed_training_tokens": null,
+    "training_tokens_verified": false,
+    "evidence_path": "/iopsstor/scratch/cscs/hongyuchen/tmp/chonk-quantization/manifests/hf-bf16-base-0059604.json"
+  },
+  "tokenizer": {
+    "path": "/capstor/store/cscs/swissai/infra01/users/hongyuchen/cs433/chonk_quantization/artifacts/chonk-base-0059604-w8a16-rtn-channel-v2/weights/tokenizer.json",
+    "sha256": "c85903769250eaa7553d83f13a2e2bf96866e76b320a581210d4bfddf820b020",
+    "bos_policy": null
+  },
+  "quantization": {
+    "format": "W8A16",
+    "method": "rtn",
+    "weight_dtype": "int8",
+    "activation_dtype": "bfloat16",
+    "granularity": "channel",
+    "group_size": null,
+    "symmetric": true,
+    "scale_dtype": "bfloat16",
+    "zero_point": "none",
+    "target_modules": [
+      "\\.mlp\\.(?:experts(?:\\.|$)|(?:shared_experts\\.)?(?:gate_up_proj|gate_proj|up_proj|down_proj)$)"
+    ],
+    "excluded_modules": [],
+    "framework": "compressed-tensors pack-quantized (repository RTN exporter)",
+    "framework_version": "compressed-tensors 0.17.0; vLLM 0.28.0+apertus2.200556e64",
+    "calibration": {
+      "method": "none",
+      "dataset_id": null,
+      "revision": null,
+      "split": null,
+      "subset_sha256": null,
+      "num_tokens": 0,
+      "expert_coverage_path": null
+    }
+  },
+  "weights_storage": {
+    "representation_bytes": 112502656112,
+    "inventory_path": "/capstor/store/cscs/swissai/infra01/users/hongyuchen/cs433/chonk_quantization/artifacts/chonk-base-0059604-w8a16-rtn-channel-v2/inventory.json"
+  },
+  "loader_profile_path": "experiments/chonk_quantization/member_1_quantization/loader_profile.int-marlin.yaml",
+  "validation": {
+    "static_check": "passed",
+    "generation": "passed",
+    "tokenized_requests": "not_run",
+    "rolling_loglikelihood": "not_run",
+    "native_eval": "not_run",
+    "report_path": "/capstor/store/cscs/swissai/infra01/users/hongyuchen/cs433/chonk_quantization/artifacts/chonk-base-0059604-w8a16-rtn-channel-v2-validation-4089128/validation-report.json (container, incl. compressed-tensors cross-check); /capstor/store/cscs/swissai/infra01/users/hongyuchen/cs433/chonk_quantization/artifacts/chonk-base-0059604-w8a16-rtn-channel-v2-validation-4089697/validation-report.json (after relocation)",
+    "tested_loader_profile_sha256": "94d9e31a534dd53d3dcfca56f11ddc61bad7883637d7b06f02b5232e0d4c3a02"
+  },
+  "created_at_utc": "2026-12-02T11:21:00Z",
+  "producer_git_commit": "8b98d7f",
+  "source_snapshot_sha256": null,
+  "notes": "RTN data-free export. Loading by the pinned vLLM Chonk model is unverified; producer source: clean git archive of the commit (PRODUCER_GIT_COMMIT). Relocated from /iopsstor/scratch/cscs/hongyuchen/tmp/chonk-quantization/artifacts/chonk-base-0059604-w8a16-rtn-channel-v2 (scratch); weights byte-identical, hashes re-checked. Validated 2026-12-02: static checks + container cross-check (job 4089128), vLLM load/generation smoke test (job 4089366, moe_backend=marlin). Member 3 formal loading/benchmark acceptance pending."
+}

@@ -1,0 +1,111 @@
+% Owner: Member 1. Budget: about 0.8 page including Table I.
+\section{Methods}\label{sec:methods}
+
+\subsection{Model and weight groups}\label{sec:groups}
+
+We study Chonk, a 120B-parameter hybrid mixture-of-experts (MoE) base model
+from Swiss AI, using the BF16 Hugging Face export of checkpoint
+\variant{base-iter-0059604} (216.54\,GB of tensors). Its 42 decoder layers
+interleave 31 Kimi Delta Attention (KDA) linear-attention
+layers~\cite{kimi_linear} with 11 full-attention layers. Layers 0--2 use a
+dense MLP. The other 39 layers use an MoE block with 256 routed experts
+(8 active per token), one shared expert, and latent down- and up-projections
+that map the 3{,}584-dimensional hidden state to 1{,}792 dimensions around the
+routed experts.
+
+We partition the linear weights into 18 groups by function
+(Table~\ref{tab:groups}). Embeddings, the output head, normalization
+parameters, the dense MLPs and the auxiliary balancing state of the MoE router (\variant{moe\_router}) stay in
+their source precision in every variant. The two routed expert groups hold
+95\% of all weight bytes. Every other group holds at most 1.1\%. Quantizing a routed
+expert group therefore tests compression, while quantizing any other group
+tests sensitivity at an almost unchanged model size.
+
+\begin{table}[t]
+\centering
+\caption{The 18 weight groups and their share of the 216.54\,GB BF16 model.
+Shares are derived from the exported byte counts.}
+\label{tab:groups}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+\texttt{group\_id} & Share \\
+\midrule
+\variant{moe\_expert\_input} (gate/up, W13) & 63.5\% \\
+\variant{moe\_expert\_output} (down, W2) & 31.7\% \\
+\variant{moe\_shared\_input}, \variant{moe\_shared\_output},
+\variant{moe\_latent\_down}, \variant{moe\_latent\_up}, \variant{moe\_router} & $\le$0.5\% each \\
+\variant{attention\_qkv}, \variant{attention\_output}, \variant{attention\_gate} & $\le$0.2\% each \\
+\variant{kda\_qkv} & 1.1\% \\
+\variant{kda\_output} & 0.4\% \\
+\variant{kda\_beta}, \variant{kda\_decay\_input}, \variant{kda\_decay\_output},
+\variant{kda\_gate\_input}, \variant{kda\_gate\_output}, \variant{kda\_convolution} & $<$0.02\% each \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Low-precision formats}\label{sec:formats}
+
+Each group is stored in one of two weight formats that current GPU kernels
+support natively:
+\begin{itemize}
+\item \textbf{FP8:} E4M3FN values~\cite{micikevicius2022fp8} with one FP32
+scale per $128\times128$ block, as in DeepSeek-V3~\cite{deepseekv3}. The scale
+is the block's maximum magnitude divided by 448, the largest finite E4M3FN
+value. This costs 8.002 bits per weight.
+\item \textbf{MXFP4:} OCP microscaling~\cite{ocp_mx,rouhani2023mx} with E2M1
+values $\{0, \pm0.5, \pm1, \pm1.5, \pm2, \pm3, \pm4, \pm6\}$ in groups of 32
+input elements. Each group shares one E8M0 power-of-two scale $2^{e-2}$, where
+$2^{e}$ is the group's maximum magnitude rounded to a power of two (upward
+when its mantissa is at least 1.75), as in vLLM's reference implementation.
+Values beyond $\pm6$ times the scale saturate. This costs 4.25 bits per
+weight.
+\end{itemize}
+All variants use round-to-nearest (RTN) quantization of the weights only.
+Activations stay in BF16. RTN needs no calibration data, so the evaluation
+text cannot leak into the weights, and every routed expert is quantized the
+same way regardless of how often it is selected. This design compares formats under a common
+rounding rule. Serving performance also depends on the loader and kernel.
+
+\subsection{Experimental design}\label{sec:design}
+
+The 37 artifacts are one BF16 control and, for each of the 18 groups, one FP8
+and one MXFP4 variant in which only that group changes. All artifacts share a source checkpoint,
+architecture and tokenizer. The BF16 control uses the same export layout.
+Each comparison varies one weight group and its representation, including
+the runtime implementation needed to serve it.
+
+The exporter writes every unchanged tensor once to an immutable weight bank
+and builds each variant from hard links to the bank plus the newly written
+group. This keeps the 37 artifacts at 380.6\,GB on disk instead of
+7.75\,TB. Weights are stored in the compressed-tensors
+format~\cite{compressed_tensors} used by vLLM~\cite{vllm_quantization}.
+
+\subsection{Correctness checks and loading}\label{sec:loading}
+
+Every artifact passed a static validation before any experiment. We checked
+tensor coverage for all 37 artifacts. For each quantized variant we
+verified that exactly one group changed and compared SHA-256 hashes
+of unchanged tensors with the weight bank. The validator also decodes
+sampled quantized tensors with an independent reference codec and compares
+them with the BF16 source, and checks the format against the
+compressed-tensors library inside the serving container.
+
+All 37 artifacts loaded and generated text in the initial smoke test.
+Of the 36 quantized variants, 14 used native loading and 22 used an
+adapter that decodes weights to BF16 on the GPU at load time.
+WikiText-2 scoring used the same split (Table~\ref{tab:artifacts}).
+The adapter decodes MXFP4 exactly, while FP8 incurs one BF16 rounding
+of the scaled value.
+
+The pinned vLLM build required a patch for a crash when loading
+weight-only block-FP8 checkpoints. It also imposed constraints on
+native loading. The MoE router runs in FP32 outside the quantized
+path, the fused MoE kernel requires W13 and W2 in the same format,
+and the KDA projections and convolution use custom layouts.
+
+For the serving benchmark, we validated native paths for all 36
+variants, including additional direct loads and custom loaders for
+KDA and MoE layers. These paths retain compressed weights at load time.
+Here, native loading describes weight storage and does not imply
+low-precision arithmetic throughout the kernel (Section~\ref{sec:setup}).

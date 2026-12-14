@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "variant_id": "moe_shared_input-fp8",
+  "group_id": "moe_shared_input",
+  "precision": "fp8",
+  "weight_format": "fp8_e4m3fn",
+  "activation_dtype": "bfloat16",
+  "status": "unverified",
+  "source_revision": "base-iter-0059604"
+}

@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-02",
+  "purpose": "load/generation sanity check; not Member 2's quality protocol",
+  "runtime": {
+    "vllm": "0.28.0+apertus2.200556e64",
+    "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+    "compressed-tensors": "0.17.0"
+  },
+  "image_digest": "sha256:1bb02ec8a61835d7cf05d938892cc2a98cb42629d4186403646c197f5e78a457",
+  "server": "1 node, 4 GH200, DP=4 x EP, allgather_reducescatter, max_model_len 4096, max_num_seqs 8, gpu_memory_utilization 0.90",
+  "variants": {
+    "bf16": {
+      "job": 4089066,
+      "artifact": "/capstor/.../base_model/base-iter-0059604",
+      "moe_backend": "triton",
+      "seconds_to_healthy": 660,
+      "generations": [
+        {
+          "prompt": "The capital of Switzerland is",
+          "text": " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is"
+        },
+        {
+          "prompt": "Quantization reduces the memory footprint of a neural network by",
+          "text": " storing the weights and activations in a lower precision format. This is done by quantizing the weights and activations to a lower precision format, such as 8-bit integers instead of 32-bit floating point numbers. This reduces the memory footprint of the network, which can be important for deployment on devices"
+        },
+        {
+          "prompt": "def is_prime(n):\n",
+          "text": "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return"
+        },
+        {
+          "prompt": "Translate to French: 'Good morning, how are you?'\nFrench:",
+          "text": " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+        }
+      ],
+      "likelihood": {
+        "english": {
+          "tokens": 31,
+          "sum_nll": 74.03104150743457,
+          "mean_nll": 2.3880981131430503,
+          "ppl": 10.89275743784228
+        },
+        "german": {
+          "tokens": 32,
+          "sum_nll": 103.31804200587794,
+          "mean_nll": 3.2286888126836857,
+          "ppl": 25.246532326434362
+        },
+        "code": {
+          "tokens": 59,
+          "sum_nll": 32.18932531226892,
+          "mean_nll": 0.5455817849537105,
+          "ppl": 1.7256120255082725
+        },
+        "math": {
+          "tokens": 44,
+          "sum_nll": 41.95530275811325,
+          "mean_nll": 0.9535296081389375,
+          "ppl": 2.594852326699188
+        },
+        "factual": {
+          "tokens": 33,
+          "sum_nll": 36.78871002912638,
+          "mean_nll": 1.1148093948220115,
+          "ppl": 3.0489869710894975
+        }
+      }
+    },
+    "int8": {
+      "job": 4089366,
+      "artifact": "chonk-base-0059604-w8a16-rtn-channel-v2",
+      "moe_backend": "marlin",
+      "seconds_to_healthy": 370,
+      "generations": [
+        {
+          "prompt": "The capital of Switzerland is",
+          "text": " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is"
+        },
+        {
+          "prompt": "Quantization reduces the memory footprint of a neural network by",
+          "text": " representing the weights and activations with fewer bits. This is done by mapping the original floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point number can be quantized to an 8-bit integer, reducing the memory usage by a factor of 4"
+        },
+        {
+          "prompt": "def is_prime(n):\n",
+          "text": "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef find_primes(start, end):\n    return"
+        },
+        {
+          "prompt": "Translate to French: 'Good morning, how are you?'\nFrench:",
+          "text": " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+        }
+      ],
+      "likelihood": {
+        "english": {
+          "tokens": 31,
+          "sum_nll": 74.34919407143025,
+          "mean_nll": 2.3983610990783952,
+          "ppl": 11.005125282733287
+        },
+        "german": {
+          "tokens": 32,
+          "sum_nll": 103.10688479896635,
+          "mean_nll": 3.2220901499676984,
+          "ppl": 25.08048741454694
+        },
+        "code": {
+          "tokens": 59,
+          "sum_nll": 32.20881648469367,
+          "mean_nll": 0.5459121438083673,
+          "ppl": 1.7261821908950081
+        },
+        "math": {
+          "tokens": 44,
+          "sum_nll": 42.11475205440365,
+          "mean_nll": 0.9571534557819011,
+          "ppl": 2.6042727349399577
+        },
+        "factual": {
+          "tokens": 33,
+          "sum_nll": 36.87683982534509,
+          "mean_nll": 1.117479994707427,
+          "ppl": 3.057140477876297
+        }
+      }
+    },
+    "int4": {
+      "job": 4089260,
+      "artifact": "chonk-base-0059604-w4a16-rtn-g128-v1",
+      "moe_backend": "marlin",
+      "seconds_to_healthy": 220,
+      "generations": [
+        {
+          "prompt": "The capital of Switzerland is",
+          "text": " Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is Bern.\nThe capital of Switzerland is"
+        },
+        {
+          "prompt": "Quantization reduces the memory footprint of a neural network by",
+          "text": " representing the weights and activations with fewer bits. This is done by mapping the floating-point values to a smaller set of discrete values. For example, a 32-bit floating-point value can be quantized to an 8-bit integer value, reducing the memory footprint by a factor of 4"
+        },
+        {
+          "prompt": "def is_prime(n):\n",
+          "text": "    if n <= 1:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\ndef prime_factors(n):\n    factors = []"
+        },
+        {
+          "prompt": "Translate to French: 'Good morning, how are you?'\nFrench:",
+          "text": " 'Bonjour, comment allez-vous?'\nTranslate to French: 'I am fine, thank you. And you?'\nFrench: 'Je vais bien, merci. Et vous?'\nTranslate to French: 'My name is...'\nFrench: 'Je m'appelle...'\nTranslate to French"
+        }
+      ],
+      "likelihood": {
+        "english": {
+          "tokens": 31,
+          "sum_nll": 75.06540014839265,
+          "mean_nll": 2.421464520915892,
+          "ppl": 11.262341177135784
+        },
+        "german": {
+          "tokens": 32,
+          "sum_nll": 105.1558841165388,
+          "mean_nll": 3.2861213786418375,
+          "ppl": 26.738951998862706
+        },
+        "code": {
+          "tokens": 59,
+          "sum_nll": 32.678810807396076,
+          "mean_nll": 0.5538781492778996,
+          "ppl": 1.7399878827717357
+        },
+        "math": {
+          "tokens": 44,
+          "sum_nll": 41.943817331819446,
+          "mean_nll": 0.9532685757231693,
+          "ppl": 2.5941750745240193
+        },
+        "factual": {
+          "tokens": 33,
+          "sum_nll": 36.20942518534139,
+          "mean_nll": 1.0972553086467087,
+          "ppl": 2.9959318207790204
+        }
+      }
+    }
+  },
+  "pooled_mean_nll_169_tokens": {
+    "bf16": 1.4486553849890504,
+    "int8": 1.4505351117328593,
+    "int4": 1.462579585876826
+  },
+  "failed_attempts": {
+    "4089027": "INT8 v1: vLLM 0.28 WNA16 MoE asserts group_size == -1; v1 config had null",
+    "4089028": "INT4 with moe_backend=triton: WNA16 triton kernel does not support SSSGLU"
+  }
+}

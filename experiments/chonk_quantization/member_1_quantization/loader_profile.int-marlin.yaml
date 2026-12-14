@@ -1,0 +1,48 @@
+# Tested by Member 1 smoke jobs 4089260 (INT4) and 4089366 (INT8 v2) on 2026-12-02.
+# Member 3 owns the benchmark profile; this records the loader settings that worked.
+schema_version: 1
+status: tested_smoke
+profile_id: chonk-vllm-int-wna16-marlin-1node-v1
+artifact_id: [chonk-base-0059604-w8a16-rtn-channel-v2, chonk-base-0059604-w4a16-rtn-g128-v1]
+backend: vllm
+container:
+  edf_path: inference/vllm-apertus2.toml
+  edf_sha256: null
+  image_digest: "sha256:1bb02ec8a61835d7cf05d938892cc2a98cb42629d4186403646c197f5e78a457"
+runtime_versions: {"vllm": "0.28.0+apertus2.200556e64", "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937", "compressed-tensors": "0.17.0"}
+loader:
+  adapter: none (pinned vLLM reads compressed-tensors quantization_config from config.json)
+  load_format: auto
+  quantization: compressed-tensors (auto-detected)
+  quantization_config: null
+  extra_arguments:
+    moe_backend: marlin   # REQUIRED: the triton WNA16 MoE kernel rejects SSSGLU (job 4089028)
+  actual_activation_dtype: bfloat16
+  actual_weight_representation: int8 or int4 packed int32 + BF16 scales (MLP scope only)
+  actual_quantized_kernel: MacheteLinearKernel (dense/shared MLPs) + MARLIN WNA16 MoE (routed experts)
+tokenization:
+  tokenizer_sha256: c85903769250eaa7553d83f13a2e2bf96866e76b320a581210d4bfddf820b020
+  bos_policy: vLLM default (add_special_tokens=true), identical token ids across BF16/INT8/INT4
+  chat_template_sha256: null
+server:
+  served_model_name: chonk
+  max_model_len: 4096
+  max_num_seqs_per_engine: 8
+  max_num_batched_tokens: 512
+  gpu_memory_utilization: 0.90
+  kv_cache_dtype: auto
+  prefix_caching: vLLM default
+  cuda_graph_policy: vLLM default
+parallelism:
+  nodes: 1
+  gpus_per_node: 4
+  tensor_parallel_size: 1
+  data_parallel_size: 4
+  expert_parallel_size: 4
+  all2all_backend: allgather_reducescatter
+capabilities:
+  generation: passed
+  tokenized_requests: not_run
+  rolling_loglikelihood: not_run   # prompt_logprobs returned per-token values; Member 2 owns this gate
+  native_eval: not_run
+validation_report_path: experiments/chonk_quantization/member_1_quantization/reports/smoke-20261202.json

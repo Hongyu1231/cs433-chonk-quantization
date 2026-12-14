@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "artifact_id": "REPLACE_WITH_IMMUTABLE_ARTIFACT_ID",
+  "variant_id": null,
+  "artifact_kind": null,
+  "checkpoint": {
+    "path": null,
+    "index_sha256": null,
+    "shards_manifest_path": null
+  },
+  "source_checkpoint": {
+    "artifact_id": null,
+    "path": null,
+    "revision": null,
+    "consumed_training_tokens": null,
+    "training_tokens_verified": false,
+    "evidence_path": null
+  },
+  "tokenizer": {
+    "path": null,
+    "sha256": null,
+    "bos_policy": null
+  },
+  "quantization": {
+    "format": null,
+    "method": null,
+    "weight_dtype": null,
+    "activation_dtype": null,
+    "granularity": null,
+    "group_size": null,
+    "symmetric": null,
+    "scale_dtype": null,
+    "zero_point": null,
+    "target_modules": [],
+    "excluded_modules": [],
+    "framework": null,
+    "framework_version": null,
+    "calibration": {
+      "method": null,
+      "dataset_id": null,
+      "revision": null,
+      "split": null,
+      "subset_sha256": null,
+      "num_tokens": null,
+      "expert_coverage_path": null
+    }
+  },
+  "weights_storage": {
+    "representation_bytes": null,
+    "inventory_path": null
+  },
+  "loader_profile_path": null,
+  "validation": {
+    "static_check": "not_run",
+    "generation": "not_run",
+    "tokenized_requests": "not_run",
+    "rolling_loglikelihood": "not_run",
+    "native_eval": "not_run",
+    "report_path": null,
+    "tested_loader_profile_sha256": null
+  },
+  "created_at_utc": null,
+  "producer_git_commit": null,
+  "source_snapshot_sha256": null,
+  "notes": "TEMPLATE ONLY. Unknown fields remain null. Publish a new identity when weights, quantization, or tokenizer identity changes."
+}

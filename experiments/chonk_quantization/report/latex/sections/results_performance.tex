@@ -1,0 +1,66 @@
+\subsection{Size, memory and throughput}\label{sec:performance}
+
+\begin{table}[!ht]
+\centering
+\caption{Six representative groups. GB includes weights and scales
+(BF16: 216.537\,GB). Loss is $\Delta$NLL in $10^{-3}$ nats/token.
+Rate is the percentage change in output throughput and Saved is
+the percentage reduction in peak GPU memory versus same-job BF16.}
+\label{tab:serving}
+\footnotesize
+\setlength{\tabcolsep}{1.9pt}
+\input{sections/performance_rows}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\texttt{group\_id} & Format & GB & Loss & Rate (\%) & Saved (\%) \\
+\midrule
+\servingrows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Compression.} MXFP4 routed expert input weights give the largest
+storage reduction, from 216.54 to 115.63\,GB (46.60\%).
+Sampled peak GPU memory falls by only 1.78\% for this variant and by
+0.01\% to 1.83\% across all 36 variants. One possible explanation is
+vLLM's memory allocation strategy. With the GPU memory utilization target set to 90\%,
+vLLM may allocate space freed by weight compression to the KV cache.
+We did not measure KV cache allocation separately.
+
+\textbf{Serving speed.} Only 16 variants increase throughput
+(Fig.~\ref{fig:tradeoff}). All four routed expert variants slow down,
+with the largest drop for FP8 routed expert input (62.28\%).
+The measured rates reflect both the format and its implementation.
+Our Triton kernels for routed experts decode packed weight tiles
+during computation. This work may offset gains from reduced memory
+traffic. We did not isolate decoding from routing or communication.
+For attention QKV, FP8 saves
+only 0.10\% of weight storage but increases throughput from 225.14
+to 256.88 tokens/s. Median time to first token changes little
+(1,080 to 1,075\,ms), while median end-to-end latency falls from
+4.55 to 3.94\,s.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{performance.pdf}
+\caption{All 36 variants relative to BF16. The upper left favors
+lower WikiText-2 loss and higher throughput (top) or greater peak
+GPU memory savings (bottom). The dotted line marks unchanged loss.
+The horizontal scale is linear within $\pm0.1$ and logarithmic beyond
+in the displayed units.}
+\label{fig:tradeoff}
+\end{figure}
+
+\textbf{Quality trade-offs.} FP8 yields lower $\Delta$NLL than MXFP4
+in 17 of 18 groups. At nearly identical $\Delta$NLL, FP8 attention
+QKV gains 14.10\% in throughput while FP8 routed expert output (\variant{moe\_expert\_output}) loses
+23.33\% (Table~\ref{tab:serving}). FP8 KDA output (\variant{kda\_output}) is the only point
+left of zero ($-0.000071$ nats/token). This small gain may be specific to this validation set.
+
+\textbf{Variability.} MXFP4 shared expert output (\variant{moe\_shared\_output}) shows the largest observed
+gain (+43.79\%). Its median throughput is 319.21 tokens/s versus
+222.00 for BF16, but the sample standard deviations over three
+repetitions are 57.76 and 14.65 tokens/s, respectively. Each variant
+ran in just one allocation. For deployments that prioritize speed
+with little loss, we would retest FP8 attention QKV and FP8 KDA
+convolution (\variant{kda\_convolution}, +37.39\%) across independent jobs before choosing between them.

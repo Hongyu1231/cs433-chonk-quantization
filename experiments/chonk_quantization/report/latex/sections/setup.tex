@@ -1,0 +1,32 @@
+\section{Experimental setup}\label{sec:setup}
+
+\textbf{Paired design.} We use checkpoint \texttt{base-iter-0059604}
+and its BF16 tokenizer throughout. We join WikiText-2 scores
+(Section~\ref{sec:quality}) to serving measurements by artifact ID.
+We define $\Delta$NLL as the change from BF16 in mean negative
+log-likelihood over the same 264,526 tokens. Each of 19 Slurm jobs on
+CSCS Clariden~\cite{clariden_docs} runs BF16 and one or two variants
+on one node with four GH200 GPUs. Comparing each variant with its
+own job's control limits hardware differences across allocations.
+
+\textbf{Serving.} We use the Apertus2 build of vLLM~\cite{vllm_quantization}
+(version 0.28.0+apertus2.200556e64, container SHA-256 prefix
+\texttt{1bb02ec8a618}) with BF16 activations, four data replicas,
+tensor parallelism of one and expert parallelism with all-gather
+and reduce-scatter. We set GPU memory utilization to 0.90 and cap
+each engine at eight sequences and 512 batched tokens. All variants
+use native loaders for timing. For routed experts, a Triton~\cite{tillet2019triton} kernel
+decodes packed tiles inside the matrix multiplication and computes
+BF16 dot products, avoiding a full BF16 copy at load time.
+
+\textbf{Workload.} To fill the 4,096-token context consistently, we
+use random prompts of 3,968 tokens and force 128 output tokens
+(seed 1234, EOS ignored). We disable prefix caching to prevent reuse
+across runs. The client keeps up to eight requests in flight without
+rate limiting. Each of three repetitions includes 16 warmups and 128
+timed requests. Across the three repetitions we take the median
+of output rates (tokens/s) and the median of each latency metric's
+per-run 50th percentiles. From server readiness through warmups and
+timed runs, we sample memory once per second and take the maximum
+across GPUs and time. We report throughput changes and peak memory
+savings as percentages of the corresponding same-job BF16 value.

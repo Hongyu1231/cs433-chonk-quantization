@@ -1,0 +1,50 @@
+# Draft copied from ../team/loader_profile.template.yaml.
+# Owner: Member 3. Member 1 reviews quantization arguments; Member 2 reviews
+# likelihood capabilities. Unknown values stay null until runtime evidence exists.
+schema_version: 1
+status: draft
+profile_id: member-3-loader-profile-v1-draft
+artifact_id: null
+backend: null  # vllm or native_megatron after validation
+container:
+  edf_path: null
+  edf_sha256: null
+  image_digest: null
+runtime_versions: {}  # Capture actual versions inside the executing container.
+loader:
+  adapter: null
+  load_format: null
+  quantization: null
+  quantization_config: null
+  extra_arguments: {}  # Verified allow-list; no eval/string-built shell commands.
+  actual_activation_dtype: null
+  actual_weight_representation: null
+  actual_quantized_kernel: null
+tokenization:
+  tokenizer_sha256: null
+  bos_policy: null
+  chat_template_sha256: null
+server:
+  served_model_name: null
+  max_model_len: null
+  max_num_seqs_per_engine: null
+  max_num_batched_tokens: null
+  gpu_memory_utilization: null
+  kv_cache_dtype: null
+  prefix_caching: null
+  cuda_graph_policy: null
+parallelism:
+  nodes: null
+  gpus_per_node: null
+  tensor_parallel_size: null
+  data_parallel_size: null
+  expert_parallel_size: null
+  all2all_backend: null
+capabilities:
+  generation: not_run
+  tokenized_requests: not_run
+  rolling_loglikelihood: not_run
+  native_eval: not_run
+validation_report_path: null
+# Personal account/partition/reservation/paths are supplied at render time using
+# existing ignored local configuration. Check the allocation cost before each cluster job.

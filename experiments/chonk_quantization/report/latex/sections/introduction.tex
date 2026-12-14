@@ -1,0 +1,22 @@
+% Owner: Member 2.
+\section{Introduction}\label{sec:intro}
+
+Serving a 120B-parameter language model requires substantial GPU memory
+and weight bandwidth. Lower-precision weights can reduce storage and
+memory traffic, while the quality and serving costs can vary across weight
+groups. Chonk combines latent mixture-of-experts (MoE) layers, full
+attention and Kimi Delta Attention (KDA)~\cite{kimi_linear}. A per-group
+comparison can inform which weights the hosting lab could quantize for
+deployment.
+
+FP8 formats define compact floating-point encodings~\cite{micikevicius2022fp8},
+and microscaling extends low-bit formats with block-level scales~\cite{rouhani2023mx,ocp_mx}.
+DeepSeek-V3 applies FP8 mixed precision to a large MoE model~\cite{deepseekv3}.
+We examine the sensitivity of individual groups in a hybrid architecture.
+
+Starting from a shared BF16 checkpoint, we provide the recipes and validation
+metadata for 36 variants that change one of 18 weight groups to FP8 or MXFP4
+(Section~\ref{sec:methods}). We compare token loss on a fixed WikiText-2
+validation set and pair serving measurements with same-job BF16 controls.
+We ask which groups preserve quality, how that changes with precision,
+and which variants trade quality for storage, throughput, or GPU memory.

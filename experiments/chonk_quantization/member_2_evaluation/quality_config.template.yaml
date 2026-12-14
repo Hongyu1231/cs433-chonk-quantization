@@ -1,0 +1,31 @@
+# Fill in the pinned source identity, then freeze with quality_data --protocol.
+schema_version: 1
+quality_config_id: REPLACE_WITH_VERSIONED_QUALITY_PROTOCOL_ID
+scope: benchmark
+dataset:
+  name: null
+  revision: null
+  split: null
+  subset: null
+  shard: null
+  source_sha256: null
+  selection: null
+  layout: jsonl_gzip
+  document_limit: null
+tokenizer:
+  revision: base-iter-0059604
+  sha256: c85903769250eaa7553d83f13a2e2bf96866e76b320a581210d4bfddf820b020
+  add_special_tokens: false
+tokenization:
+  normalization: tokenizer_only
+  server_context_length: 4096
+  context_length: 4095
+  stride: 2048
+  padding: none
+  target_mask: each_document_token_after_first_once
+calibration_isolation:
+  method: no_calibration
+likelihood:
+  backend: vllm_prompt_logprobs
+  unit: natural_log_nll_per_token
+  reduction: token_weighted_microaverage

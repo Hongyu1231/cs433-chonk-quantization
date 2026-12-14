@@ -1,0 +1,61 @@
+% Owner: Member 1. Supports Section 2; not counted in the page limit.
+\section{Artifacts and reproducibility}\label{app:artifacts}
+
+\textbf{Identity.} All artifacts derive from the same BF16 weight bank
+(manifest SHA-256 prefix \texttt{c741618e722b}) and exporter (SHA-256 prefix
+\texttt{19aa89d2}). Artifact IDs have the form
+\texttt{chonk-c741618e722b-<variant>-19aa89d2}. The export ran as one Slurm
+job (4100687, one GH200 node, 23\,min). RTN involves no randomness, so a
+rerun should reproduce the same bytes, which the recorded hashes allow anyone
+to check. Each artifact directory holds the weights, a
+manifest (\texttt{artifact.json}) with per-file hashes, a tensor inventory and
+its validation report.
+
+\textbf{Availability.} The weights (380.6\,GB) are stored on the CSCS Clariden
+cluster and cannot be placed in the repository. The repository builds on the lab's experiment
+code~\cite{swissai_apertus2_experiments} and contains the
+exporter, a per-variant summary with the manifest and validation-report
+hashes, and the scripts to rebuild
+every artifact from the source checkpoint
+(\nolinkurl{member_1_quantization/export_grouped.sbatch}).
+
+\begin{table}[h]
+\centering
+\caption{Weight size saved per variant relative to BF16 (216.54\,GB), and
+how each variant was loaded for the quality evaluation: N = native
+compressed-tensors, A = dequantize-on-load adapter.}
+\label{tab:artifacts}
+\footnotesize
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+\texttt{group\_id} & FP8 saved & MXFP4 saved & Load \\
+\midrule
+\variant{moe\_expert\_input} & 31.72\% & 46.60\% & A \\
+\variant{moe\_expert\_output} & 15.86\% & 23.30\% & A \\
+\variant{moe\_shared\_input} & 0.25\% & 0.36\% & N \\
+\variant{moe\_shared\_output} & 0.12\% & 0.18\% & N \\
+\variant{moe\_latent\_down} & 0.12\% & 0.17\% & N \\
+\variant{moe\_latent\_up} & 0.12\% & 0.17\% & N \\
+\variant{moe\_router} & 0.02\% & 0.02\% & A \\
+\variant{attention\_qkv} & 0.10\% & 0.14\% & N \\
+\variant{attention\_output} & 0.07\% & 0.10\% & N \\
+\variant{attention\_gate} & 0.07\% & 0.10\% & N \\
+\variant{kda\_qkv} & 0.55\% & 0.81\% & A \\
+\variant{kda\_output} & 0.18\% & 0.27\% & A \\
+\variant{kda\_beta} & $<$0.01\% & $<$0.01\% & A \\
+\variant{kda\_decay\_input} & 0.01\% & 0.01\% & A \\
+\variant{kda\_decay\_output} & 0.01\% & 0.01\% & A \\
+\variant{kda\_gate\_input} & 0.01\% & 0.01\% & A \\
+\variant{kda\_gate\_output} & 0.01\% & 0.01\% & A \\
+\variant{kda\_convolution} & $<$0.01\% & $<$0.01\% & A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Pinned-vLLM fix.} In the pinned vLLM 0.28.0 build, weight-only
+block-FP8 checkpoints crash at load time: the scheme's
+\texttt{is\_static\_input\_scheme} flag is \texttt{None} instead of
+\texttt{False} when no activation quantization is configured, and a later
+assertion requires \texttt{False}. A start-up patch
+(\nolinkurl{member_1_quantization/vllm_shim}) coerces the flag to a boolean.
+The artifacts themselves are unchanged.

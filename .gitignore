@@ -1,0 +1,75 @@
+.venv/
+.deps/
+.env
+.python-version
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.ty/
+wandb/
+slurm_logs/
+logs/
+nsys/
+*.nsys-rep
+*.sqlite
+*.log
+*.out
+*.err
+# Generated experiment/evaluation outputs
+sbatch_scripts/
+eval_results/
+evals/**/state_files/
+evals/**/watchers/
+evals/**/watcher.sh
+evals/**/.submitted_steps
+evals/**/write_out_job_*.txt
+
+# Local tool caches
+.pytest_cache/
+.uv-cache/
+
+# Local credentials and environment overrides (keep public examples).
+.env.*
+!.env_example
+!.env.example
+!.env.*.example
+docs/ssh_config.local
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*-cert.pub
+
+# Python packaging, notebooks, and editor caches.
+build/
+dist/
+*.egg-info/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage*
+htmlcov/
+
+# Model weights, datasets, profiler output, and temporary exports.
+checkpoints/
+model_weights/
+datasets/
+artifacts/
+outputs/
+runs/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.sqsh
+*.squashfs
+pytorch_model*.bin
+*.ncu-rep
+*.tmp
+*.partial
+experiments/chonk_quantization/results/*
+!experiments/chonk_quantization/results/.gitkeep
+
+# Keep generated Chinese-language PDF exports outside version control.
+output/pdf/*_zh.pdf

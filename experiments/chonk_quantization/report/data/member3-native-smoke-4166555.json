@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "job": "4166555",
+  "source_git_commit": "dbb8cd144afc1ce9b4e3a5efc53bf217395fae0b",
+  "archive_sha256": "88efef136d5d52e964c7e1a831816c5d1fa167c5e66eb844dabd8640fe543158",
+  "runtime_versions": {
+    "vllm": "0.28.0+apertus2.200556e64",
+    "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+    "compressed-tensors": "0.17.0"
+  },
+  "native_profile": "moe_router",
+  "native_shim_sha256": {
+    "member3_native.py": "6bc4ae01ad8b800b30fd13ae7e7d6934d0397377df00b867c026c1af3e581673",
+    "native_conv.py": "8071e592b56fcc942b8d977d68b1299dcb3b2c9ef9f731dcb4c4ee09892a935b",
+    "native_experts.py": "66d83914176f4e2aa4d15e2d488d93718c9047ba9983ba971250c329f462ebeb",
+    "sitecustomize.py": "add95f0b840eb1e1aaf898fd24a3ac4ed652fabe72a48540d1c0768b11362eed"
+  },
+  "variants": [
+    {
+      "variant_id": "baseline-bf16",
+      "artifact_id": "chonk-c741618e722b-baseline-bf16-19aa89d2",
+      "artifact_manifest_sha256": "aeb21d099a1054bae09229c6f04638650346060d4eb3b9cdd938a227c886b05e",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "aca97076f824475fededc00a7dafd8787b2be6d3dc6c7f9373b114fa10016646",
+      "smoke_json_sha256": "982c1c13fd72bdc53c09a3cb2de6ba422f3b2a798da5530a29f9ba0455e76203"
+    },
+    {
+      "variant_id": "moe_router-fp8",
+      "artifact_id": "chonk-c741618e722b-moe_router-fp8-19aa89d2",
+      "artifact_manifest_sha256": "e76f0b1ab0ee60838428771a57922e4d425ba55d3f6c8635303a5f0b1f8bb103",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "db27462fc1577afcaa53466a5b8155b03b6d34fead0fcf72cdb7e4df74b58876",
+      "smoke_json_sha256": "17b12217af130c433056543970a3d5e85ecf3645cb063b2626f0c728758a52e4"
+    },
+    {
+      "variant_id": "moe_router-fp4",
+      "artifact_id": "chonk-c741618e722b-moe_router-fp4-19aa89d2",
+      "artifact_manifest_sha256": "3debf31c0ceb4eeb1142056c0bcc727796cc5747a97b71cd0cbaad0a8240180f",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": "MarlinMxFp4LinearKernel",
+      "server_log_sha256": "dcc1a757851a27e73763310fb63ca015ea3dc39fcab77b9200b0ca9e896fbbae",
+      "smoke_json_sha256": "ae9f7a51b4ce7dd4771ffb58b1c684d3737e662f454f057c5f8f81f5c542cdfa"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+\begin{abstract}
+Which weights should we quantize if a model must fit in less storage
+and still serve requests quickly? We study Chonk, a 120B-parameter
+hybrid mixture-of-experts language model. Starting from one BF16
+checkpoint, we quantize each of 18 weight groups separately to FP8
+and MXFP4. We evaluate all 36 variants on WikiText-2 and
+benchmark each against BF16 on four GH200 GPUs in the same Slurm job.
+FP8 yields lower mean negative log-likelihood than MXFP4 in 17 of
+18 groups. Quantizing the routed expert input weights (\variant{moe\_expert\_input}) to MXFP4 reduces weight
+storage by 46.60\%, yet lowers output throughput by 46.81\% and saves
+only 1.78\% of sampled peak GPU memory. In contrast, FP8 attention
+QKV (\variant{attention\_qkv}) improves throughput by 14.10\% while saving just 0.10\% of weight
+storage. Only 16 variants improve throughput. These results show that the largest
+storage savings can come at a substantial cost in throughput. Choosing
+weights for deployment therefore requires evaluating compression,
+serving speed and quality together. We tested one English corpus
+and one long-prompt workload, leaving interactions between quantized
+groups untested.
+\end{abstract}

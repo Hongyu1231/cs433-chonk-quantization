@@ -1,0 +1,138 @@
+{
+  "record_schema": "publication_summary",
+  "schema_version": 1,
+  "record_note": "Sanitized publication summary derived from the completed run artifacts; this is not a replacement for the full internal run-schema record.",
+  "experiment_id": "hf-bf16-benchmark-20261119-2",
+  "status": "completed",
+  "checkpoint_basename": "base-iter-0059604",
+  "precision": "HF BF16 control",
+  "training_token_count": null,
+  "training_token_count_status": "unverified",
+  "hardware": {
+    "nodes": 4,
+    "gpus": 16,
+    "gpu_model": "NVIDIA GH200 120GB",
+    "parallelism": {
+      "tensor_parallel": 1,
+      "data_parallel": 16,
+      "expert_parallel": 16
+    }
+  },
+  "job": {
+    "slurm_job_id": "3980572",
+    "partition": "preemptable",
+    "elapsed_seconds": 740,
+    "exit_code": "0:0"
+  },
+  "workload": {
+    "dataset": "synthetic random fixed-length requests",
+    "input_tokens_per_request": 3968,
+    "generated_tokens_per_request": 128,
+    "context_length": 4096,
+    "warmup_requests_per_repetition": 16,
+    "measured_requests_per_repetition": 128,
+    "repetitions": 3,
+    "seed": 1234,
+    "requested_global_max_concurrency": 8,
+    "raw_diagnostic_max_concurrent_requests": 16,
+    "prefix_caching": false,
+    "server_max_num_seqs": 8,
+    "server_max_num_batched_tokens": 512,
+    "gpu_memory_utilization": 0.95,
+    "eos_policy": "ignore_eos",
+    "load_measurement": "excluded from measured workload duration"
+  },
+  "repetitions": [
+    {
+      "repetition": 1,
+      "requested_requests": 128,
+      "completed_requests": 128,
+      "failed_requests": 0,
+      "duration_seconds": 50.23014681300265,
+      "output_tokens_per_second": 326.1786205999863,
+      "ttft_p50_ms": 1003.3741405059118,
+      "e2e_latency_p50_ms": 3097.8943170048296,
+      "inter_token_latency_p50_ms": 16.238555996096693,
+      "raw_filename": "hf-bf16-benchmark-20261119-2-rep-01.json",
+      "raw_sha256": "4e7de49db2c0269078090f9e635d2e5dfd9e1fa29be2314b84aa3df15c99a71d"
+    },
+    {
+      "repetition": 2,
+      "requested_requests": 128,
+      "completed_requests": 128,
+      "failed_requests": 0,
+      "duration_seconds": 50.30762100600987,
+      "output_tokens_per_second": 325.6763025634372,
+      "ttft_p50_ms": 1009.0402374989935,
+      "e2e_latency_p50_ms": 3083.854701995733,
+      "inter_token_latency_p50_ms": 16.135743004269898,
+      "raw_filename": "hf-bf16-benchmark-20261119-2-rep-02.json",
+      "raw_sha256": "1a7b819ea682630b3a2293e3fff18f784bbe507b2c7b5bee3d979fd0cbad6e8d"
+    },
+    {
+      "repetition": 3,
+      "requested_requests": 128,
+      "completed_requests": 128,
+      "failed_requests": 0,
+      "duration_seconds": 49.5242189290002,
+      "output_tokens_per_second": 330.82803432980387,
+      "ttft_p50_ms": 1007.9376629946637,
+      "e2e_latency_p50_ms": 3064.9730055010878,
+      "inter_token_latency_p50_ms": 16.15175999177154,
+      "raw_filename": "hf-bf16-benchmark-20261119-2-rep-03.json",
+      "raw_sha256": "9ca51aaab431c3a6688e3841287acc4487f51d0faa77d809fc6c275f0c5b7bee"
+    }
+  ],
+  "aggregate": {
+    "requested_requests_total": 384,
+    "successful_requests_total": 384,
+    "failed_requests_total": 0,
+    "generated_tokens_per_second_median": 326.1786205999863,
+    "generated_tokens_per_second_mean": 327.5609858310758,
+    "generated_tokens_per_second_sample_std": 2.8404727198552124,
+    "ttft_p50_median_of_repetition_p50_ms": 1007.9376629946637,
+    "e2e_latency_p50_median_of_repetition_p50_ms": 3083.854701995733,
+    "inter_token_latency_p50_median_of_repetition_p50_ms": 16.15175999177154,
+    "aggregation_note": "Latency values are medians of repetition medians, not pooled percentiles. Throughput is generated output tokens per measured second."
+  },
+  "memory": {
+    "peak_per_gpu_gb_decimal": 99.797172224,
+    "sampled_gpu_count": 16,
+    "scope": "shared warmup plus all measured repetitions",
+    "polling_interval": "one second",
+    "caveat": "Per-device sampled peak is a lower bound and includes the preallocated KV cache; it is not weight-only memory."
+  },
+  "storage": {
+    "logical_weight_representation_gb_decimal": 216.543855433,
+    "checkpoint_shards": 44,
+    "definition": "Unique indexed shard lengths plus the weight index; excludes tokenizer, optimizer state, runtime cache, and duplicate references."
+  },
+  "runtime_versions": {
+    "python": "3.12.3",
+    "architecture": "aarch64",
+    "cuda_runtime": "13.3",
+    "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+    "vllm": "0.28.0+apertus2.200556e64",
+    "transformer_engine": "2.17.0+2e559f06",
+    "transformers": "5.17.0",
+    "triton": "3.7.1+gitf797708c.nv26.7",
+    "compressed_tensors": "0.17.0",
+    "container_image_digest": "sha256:1bb02ec8a61835d7cf05d938892cc2a98cb42629d4186403646c197f5e78a457"
+  },
+  "quality_and_followups": {
+    "loss": null,
+    "perplexity": null,
+    "quality_status": "unmeasured",
+    "native_mixed_bf16_fp8_status": "unmeasured",
+    "int8_status": "unmeasured",
+    "int4_status": "unmeasured",
+    "note": "This synthetic serving control does not establish task quality or quantization quality."
+  },
+  "provenance": {
+    "original_source_commit": "919b66a2dfa857e75c42ceb7785f51c5e1c9379e",
+    "submitted_source_snapshot_sha256": "48e4245f44e9d62030d80c8dccede919343c5ce2892c8c7906105a650ad22b60",
+    "canonical_summary_filename": "benchmark-summary.json",
+    "canonical_summary_sha256": "446ac2a3486339f82d01e4abeb1d4e58575ef1242ecff0955ab0d426696b5b80",
+    "runtime_probe_job_id": "3980520"
+  }
+}

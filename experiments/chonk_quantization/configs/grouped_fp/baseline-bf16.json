@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "variant_id": "baseline-bf16",
+  "group_id": null,
+  "precision": "bf16",
+  "weight_format": "bf16",
+  "activation_dtype": "bfloat16",
+  "status": "unverified",
+  "source_revision": "base-iter-0059604"
+}

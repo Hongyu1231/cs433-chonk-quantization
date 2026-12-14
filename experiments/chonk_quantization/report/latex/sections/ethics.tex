@@ -1,0 +1,37 @@
+% Owner: Member 1. Required by the course: 200-400 words, extra page,
+% "Situation 1" (at least one risk identified). Currently about 330 words.
+\section*{Ethical risks}\label{sec:ethics}
+
+\textbf{Risk.} Our quality measurements use one English corpus, WikiText-2,
+while Chonk belongs to the Apertus family of multilingual models and uses a
+200k-token multilingual tokenizer. A deployment team could read our results
+as ``FP8 or MXFP4 for group X is safe'' and serve a quantized model to all
+users. The stakeholders at risk are speakers of non-English languages,
+especially low-resource languages and those written in non-Latin scripts.
+They are indirect stakeholders: they never see our evaluation, but they would
+receive a model whose quality loss in their language was never measured. The
+negative impact is a silent drop in answer quality, which can mean less
+accurate or less fluent output for exactly the users that multilingual models
+aim to serve. We rate the severity as moderate, because the effect is degraded
+quality rather than unsafe behaviour. We rate the likelihood as plausible:
+a study of quantized multilingual LLMs reports that automatic metrics
+underestimate the damage and that non-Latin-script languages degrade
+most~\cite{marchisio2024multilingual}.
+
+\textbf{Evaluation.} We identified the risk by comparing the multilingual goal
+of the model family with the coverage of our evaluation data, and by
+reviewing the literature above. We could not measure it directly: our only
+non-English signal is one German text in a 199-token loading check, far too
+small to estimate a per-language effect.
+
+\textbf{How we took it into account.} We limit every quality claim in this
+report to English text and state this limitation in
+Section~\ref{sec:discussion}. We release the per-group results and the
+evaluation code so that the lab can repeat the measurement on multilingual
+data with the same 37 artifacts, and we recommend doing so before choosing a
+deployment format. The barrier to doing this ourselves was compute: each
+language would need all 37 variants evaluated again, at many GPU-node hours
+per sweep, which the project's allocation and deadline did not allow. A second,
+smaller consideration is energy use, which we limited by reusing one weight
+bank for all variants and by running each configuration only as often as the
+statistics required.

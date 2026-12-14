@@ -1,0 +1,61 @@
+schema_version: 1
+status: draft
+artifact_id: null
+variant_id: null
+source_checkpoint: null
+source_checkpoint_revision: null
+source_training_tokens: null
+tokenizer_path: null
+tokenizer_revision: null
+
+# Keep method/format choices null until method_selection.md has evidence.
+quantization:
+  format: null
+  method: null
+  granularity: null
+  group_size: null
+  symmetric: null
+  weight_dtype: null
+  scale_dtype: null
+  zero_point: null
+  kernel: null
+  activation_dtype: null
+  calibration_method: null
+  calibration_dataset_revision: null
+  calibration_tokens: null
+  target_modules: null
+  excluded_modules: null
+
+# Candidate labels are hypotheses only; they do not enable an implementation.
+candidates:
+  - variant_id: int8
+    format: W8A16
+    activation_dtype: null
+    status: unverified
+  - variant_id: int4
+    format: W4A16
+    activation_dtype: null
+    status: unverified
+
+loader:
+  backend: null
+  adapter: null
+  framework: null
+  framework_version: null
+  container_digest: null
+  config_path: null
+  served_model_name: null
+  capability_status:
+    generation: not_run
+    tokenized_requests: not_run
+    rolling_loglikelihood: not_run
+    native_eval: not_run
+
+output:
+  checkpoint_dir: null
+  manifest_path: null
+  shard_index: null
+  scales_and_zero_points: null
+  source_command: null
+  source_code_revision: null
+  notes: null

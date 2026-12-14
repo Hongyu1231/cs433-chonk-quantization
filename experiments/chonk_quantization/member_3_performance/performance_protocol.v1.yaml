@@ -1,0 +1,40 @@
+# Draft performance protocol copied from ../benchmarking/performance_config.template.yaml.
+# Owner: Member 3. Values describe the completed HF BF16 control; copy to a
+# versioned actual config only after reconciling the loader profile and artifact.
+schema_version: 1
+status: draft
+performance_config_id: member-3-performance-protocol-v1-draft
+artifact_manifest: null
+loader_profile: loader_profile.yaml
+comparison_family: hf_weight_only
+hardware:
+  node_count: 4
+  gpus_per_node: 4
+  gpu_model: GH200
+workload:
+  dataset: random
+  dataset_revision: null  # Pin the benchmark implementation/container as well.
+  input_tokens: 3968
+  output_tokens: 128
+  random_range_ratio: 0.0
+  ignore_eos: true
+  requested_max_concurrency: 8
+  request_rate: inf
+  warmup_requests: 16
+  measured_requests: 128
+  repetitions: 3
+  seed: 1234
+metrics:
+  throughput_definition: generated_output_tokens_per_measured_wall_second
+  latency_unit: ms
+  percentiles: [50, 95, 99]
+  gpu_memory_poll_seconds: 1
+  gpu_memory_unit: MiB
+  gpu_memory_window: shared_warmups_and_all_repetitions_after_server_health
+  weight_load_time: null  # Needs independent events; do not use allocation time.
+  startup_to_ready_time: null  # Instrument server start and health readiness.
+execution:
+  output_root: null
+  explicit_job_approval_required: true
+# Server TP/DP/EP, KV/cache, utilization and scheduler settings live in the
+# versioned loader profile and must match the actual rendered server.

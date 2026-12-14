@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "variant_id": "attention_gate-fp4",
+  "group_id": "attention_gate",
+  "precision": "fp4",
+  "weight_format": "mxfp4_e2m1",
+  "activation_dtype": "bfloat16",
+  "status": "unverified",
+  "source_revision": "base-iter-0059604"
+}

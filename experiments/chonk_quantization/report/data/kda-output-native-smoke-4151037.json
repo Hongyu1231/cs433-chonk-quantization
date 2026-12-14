@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "job": "4151037",
+  "source_git_commit": "a5fa64409b82aa924194daa76139e2eed8976039",
+  "archive_sha256": "a51e83f47ff92ef15c61c4a96db147b9c4ce953d69c69a0ec138ee2f4cdb1f35",
+  "purpose": "Direct native loader smoke test before performance measurement",
+  "variants": [
+    {
+      "variant_id": "kda_output-fp8",
+      "artifact_id": "chonk-c741618e722b-kda_output-fp8-19aa89d2",
+      "artifact_manifest_sha256": "ab9562d36dffbb925bdd562b3e870180d4e9584139102783630a12df3983c28e",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "7e54fa2706ee31eeeabe641c83511e80564718584c64500a3d4409e5a0f79cc1",
+      "smoke_json_sha256": "0182652f492e004455e7e86ca2e9926f36a712dc0824f497ecb2f679237b14e7"
+    },
+    {
+      "variant_id": "kda_output-fp4",
+      "artifact_id": "chonk-c741618e722b-kda_output-fp4-19aa89d2",
+      "artifact_manifest_sha256": "9485b4eec967093d67c71d87a7d450772756c073ad514860f1db060702eeacf3",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": "MarlinMxFp4LinearKernel",
+      "server_log_sha256": "9e58ba3f5544d60a4fa7c147fcb52d7aa108618f8a3a40bc73783fc4921d4820",
+      "smoke_json_sha256": "b3af2cab475b844373ad5e69c0782415436dffd3d1a08d4f36a840a380147daf"
+    }
+  ]
+}

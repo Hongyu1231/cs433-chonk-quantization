@@ -1,0 +1,31 @@
+% Owner: Member 2.
+% Evidence: ../../data/chonk-wikitext2-quality-20261208.{csv,json,png,svg}.
+\section{Results}\label{sec:results}
+\subsection{Quality}\label{sec:quality}
+
+We scored the same 264,526 tokens from all 60 articles in the WikiText-2
+raw validation split~\cite{merity2016wikitext}. Each article was tokenized
+independently, and its first token was masked. We used rolling windows of up
+to 4,095 prompt tokens with a stride of 2,048 and counted each target once.
+Mean NLL is the sum of negative natural-log token probabilities divided
+by the number of scored tokens. The BF16 control scored 1.639230 nats/token
+with a perplexity of 5.151202. For quality scoring, 14 variants used native
+loading and 22 used the dequantize-on-load BF16 adapter
+(Section~\ref{sec:loading}).
+
+In Fig.~\ref{fig:quality}, MXFP4 increases NLL more than FP8 in 17 of
+18 groups. Median $\Delta$NLL is $+0.000101$ for FP8 and $+0.001949$ for
+MXFP4. The MoE router has the largest FP8 increase ($+0.000498$). KDA
+convolution has the largest MXFP4 increase ($+0.010100$), corresponding
+to a 1.015\% increase in perplexity. These two groups rank among the top
+two by loss increase at both precisions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{chonk-wikitext2-quality-20261208.png}
+\caption{Change in mean token NLL relative to the grouped BF16 control, in
+nats/token. Positive values indicate higher loss. KDA convolution has the
+largest MXFP4 increase, and the MoE router is sensitive at both precisions.
+Daggers identify variants dequantized to BF16 at load time for scoring.}
+\label{fig:quality}
+\end{figure}

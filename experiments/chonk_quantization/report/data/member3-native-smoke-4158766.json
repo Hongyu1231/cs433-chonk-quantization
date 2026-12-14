@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "job": "4158766",
+  "source_git_commit": "248a7df866273a4108e77d36d3aa81f1fbb2759e",
+  "archive_sha256": "221ec841ed6e4bc405257a609b0b3dcc475e807cee3a6d5e32571b2b7cb6b6e1",
+  "runtime_versions": {
+    "vllm": "0.28.0+apertus2.200556e64",
+    "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+    "compressed-tensors": "0.17.0"
+  },
+  "native_profile": null,
+  "variants": [
+    {
+      "variant_id": "kda_gate_input-fp4",
+      "artifact_id": "chonk-c741618e722b-kda_gate_input-fp4-19aa89d2",
+      "artifact_manifest_sha256": "263d5dd93289eed36ae2d385c829ed61a11fe22045d3c86259c32f3099ebc451",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": "MarlinMxFp4LinearKernel",
+      "server_log_sha256": "375cb0c674659f247d6c18e145bda598340eb97d613f198de0bd8bcfd266d566",
+      "smoke_json_sha256": "196c01678679e59623117d65925d0199d1bdbae5effd45ecaf5b9cdc958cc43f"
+    },
+    {
+      "variant_id": "kda_gate_output-fp4",
+      "artifact_id": "chonk-c741618e722b-kda_gate_output-fp4-19aa89d2",
+      "artifact_manifest_sha256": "7301f87024ba37f38667ac3b671a80f0b77fbb3937429f50bd3ea07935585953",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": "MarlinMxFp4LinearKernel",
+      "server_log_sha256": "b826ea4eba86fbedf3e00dea7fc5c27c8744f556d560f2ed48d49809aecd0655",
+      "smoke_json_sha256": "804699c40edc343d32c165e65f81328aad01564f009f20538a4fd9ee88791028"
+    }
+  ]
+}

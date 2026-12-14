@@ -1,0 +1,23 @@
+% Owner: Member 2.
+\section{Discussion and conclusion}\label{sec:discussion}
+
+The preferred weight group depends on the deployment objective. KDA
+convolution and the MoE router show the largest sensitivity across formats,
+so BF16 is a conservative starting point for these groups when quality is the
+priority. FP8 attention QKV is a candidate for throughput-oriented deployments.
+It raises output throughput by 14.10\% while increasing NLL by only
+0.000119 nats/token. MXFP4 routed expert input is a candidate when checkpoint
+storage dominates. It saves 46.60\% of weight storage and 1.78\% of sampled
+peak GPU memory, with a 46.81\% decrease in output throughput under the
+tested kernel and workload (Table~\ref{tab:serving}).
+
+The quality results describe one English validation corpus, one checkpoint
+and calibration-free round-to-nearest quantization. Each variant changes
+one group, so the effect of changing several groups together remains to be
+measured. The serving results describe one long-prompt workload on GH200
+GPUs. The three repetitions for each variant share an allocation, and sampled
+peak GPU memory includes the KV cache.
+
+A follow-up would combine selected low-sensitivity groups, track quality on
+additional corpora, and repeat the paired serving benchmarks across
+independent allocations and prompt lengths.

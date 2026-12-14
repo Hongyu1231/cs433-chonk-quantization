@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "job": "4166549",
+  "source_git_commit": "dbb8cd144afc1ce9b4e3a5efc53bf217395fae0b",
+  "archive_sha256": "2d5b559ca919481448825eed9c50768cc058b05ebcf17a411a2bc776a85a8b53",
+  "runtime_versions": {
+    "vllm": "0.28.0+apertus2.200556e64",
+    "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+    "compressed-tensors": "0.17.0"
+  },
+  "native_profile": "kda_split",
+  "native_shim_sha256": {
+    "member3_native.py": "6bc4ae01ad8b800b30fd13ae7e7d6934d0397377df00b867c026c1af3e581673",
+    "native_conv.py": "8071e592b56fcc942b8d977d68b1299dcb3b2c9ef9f731dcb4c4ee09892a935b",
+    "native_experts.py": "66d83914176f4e2aa4d15e2d488d93718c9047ba9983ba971250c329f462ebeb",
+    "sitecustomize.py": "add95f0b840eb1e1aaf898fd24a3ac4ed652fabe72a48540d1c0768b11362eed"
+  },
+  "variants": [
+    {
+      "variant_id": "baseline-bf16",
+      "artifact_id": "chonk-c741618e722b-baseline-bf16-19aa89d2",
+      "artifact_manifest_sha256": "aeb21d099a1054bae09229c6f04638650346060d4eb3b9cdd938a227c886b05e",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "7515433285fd7a9d278e0f5f1c1704dea353097a0b69b3905897d5e666b4bd07",
+      "smoke_json_sha256": "1b4736e38548f8a713f096102adc59daf0b2929c658cf32294fc58f8c5bfd6a2"
+    },
+    {
+      "variant_id": "kda_qkv-fp8",
+      "artifact_id": "chonk-c741618e722b-kda_qkv-fp8-19aa89d2",
+      "artifact_manifest_sha256": "13470a3cd1a728f2fdc57bd671650015a86aea8516a3bf5614568c7fcb5871d5",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "544126b43b4b3be952c8b6048c47dbd242b1ffc9587515608e3817522f4f2c87",
+      "smoke_json_sha256": "cbd80eebce2b0f0d1f7b2a0a2abfc147358a048837959297b7e5a19034fbe57d"
+    },
+    {
+      "variant_id": "kda_beta-fp8",
+      "artifact_id": "chonk-c741618e722b-kda_beta-fp8-19aa89d2",
+      "artifact_manifest_sha256": "88bfe33d4070b85361232437bf3e8ce3407984fd861fe0d47fb8e182d8039571",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "e7ac8e07c0a9be214d84a22389f3452a9f821972ea411d9a46e45a5fd393b138",
+      "smoke_json_sha256": "314421e64cb39c9043c535b5625a1cbb8b9d2e4b13f116ccafc8283f4f121211"
+    },
+    {
+      "variant_id": "kda_decay_input-fp8",
+      "artifact_id": "chonk-c741618e722b-kda_decay_input-fp8-19aa89d2",
+      "artifact_manifest_sha256": "ac951d85e3d5355f303a66e81985d200613ad06c3bc18be399fe561e79c78cc7",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "4da0fcc65676b99284c57d4ab76a77b8213ed49c5a9b73bbaac5674836180394",
+      "smoke_json_sha256": "1bf1e3466c6661f89c91b2d60a78b9346797b636848fbd359a18b403b00bfa65"
+    }
+  ]
+}

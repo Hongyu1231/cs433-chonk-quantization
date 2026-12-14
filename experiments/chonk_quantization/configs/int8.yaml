@@ -1,0 +1,21 @@
+schema_version: 1
+experiment: int8
+backend: vllm
+status: blocked_framework_validation
+quantization_format: int8_weight_only_candidate
+quantization_granularity: null
+calibration_method: null
+comparison_family: hf_weight_only
+node_count: 4
+gpus_per_node: 4
+batch_size: 8
+sequence_length: 4096
+evaluation_group: english
+seed: 1234
+warmup_requests: 16
+measured_requests: 128
+repetitions: 3
+max_num_batched_tokens: 512
+target_modules: mlp_routed_shared_dense
+activation_dtype: bfloat16
+blocker: Chonk integer MoE loader, BF16 activation kernel, and checkpoint format unverified in pinned image.

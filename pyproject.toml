@@ -1,0 +1,11 @@
+[project]
+name = "apertus2-experiments"
+version = "0.1.0"
+description = "Reproducible experiment definitions and launch tooling for Apertus 2 work."
+requires-python = ">=3.11"
+dependencies = [
+    "spellbook @ git+ssh://git@github.com/swiss-ai/spellbook.git@93a3b43436c5ca9068d993e1e4b6f2110050af6e",
+]
+
+[project.optional-dependencies]
+prompts = ["wandb>=0.16.3"]

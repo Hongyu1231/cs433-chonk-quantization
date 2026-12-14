@@ -1,0 +1,5 @@
+# Cluster scripts must remain executable by Bash after a Windows checkout.
+*.sh text eol=lf
+*.sbatch text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf

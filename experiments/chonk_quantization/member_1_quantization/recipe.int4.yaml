@@ -1,0 +1,68 @@
+schema_version: 1
+# validated 2026-12-02: static checks, container cross-check, and vLLM load/generation smoke test.
+# Member 3's formal benchmark acceptance is still pending.
+status: validated
+artifact_id: chonk-base-0059604-w4a16-rtn-g128-v1
+variant_id: int4
+# HF BF16 export used by the 2026-11-19 benchmark (44 shards). Confirm with Allen Huang that this
+# iteration is the 1T-token target before using results; must equal the source manifest path.
+source_checkpoint: /capstor/store/cscs/swissai/infra01/apertus_checkpoints/v2/hf/chonk/pretraining/base_model/base-iter-0059604
+source_checkpoint_revision: base-iter-0059604
+source_training_tokens: null
+tokenizer_path: null
+tokenizer_revision: null
+
+quantization:
+  format: W4A16
+  method: rtn                 # data-free symmetric round-to-nearest (absmax / qmax)
+  granularity: group
+  group_size: 128
+  symmetric: true
+  weight_dtype: int4
+  scale_dtype: bfloat16
+  zero_point: none
+  kernel: MacheteLinearKernel (dense/shared MLP) + MARLIN WNA16 MoE (routed experts); needs --moe-backend marlin
+  activation_dtype: bfloat16
+  calibration_method: none    # RTN needs no data, so every routed expert is covered equally
+  calibration_dataset_revision: null
+  calibration_tokens: 0
+  # Same MLP scope as the FP8=1 online switch in inference/chonk_vllm.py: routed expert
+  # banks, shared experts, dense MLPs. Python regexes searched in module names.
+  target_modules:
+    - '\.mlp\.(?:experts(?:\.|$)|(?:shared_experts\.)?(?:gate_up_proj|gate_proj|up_proj|down_proj)$)'
+  # Kept BF16 by construction (not matched above): embeddings, lm_head, KDA/attention,
+  # routers (mlp.gate), latent projections, norms. Extra exclusion regexes go here.
+  excluded_modules: []
+
+candidates:
+  - variant_id: int8
+    format: W8A16
+    activation_dtype: bfloat16
+    status: validated
+  - variant_id: int4
+    format: W4A16
+    activation_dtype: bfloat16
+    status: validated
+
+loader:
+  backend: vllm
+  adapter: none needed; pass --moe-backend marlin (triton WNA16 MoE rejects SSSGLU)
+  framework: compressed-tensors
+  framework_version: vLLM 0.28.0+apertus2.200556e64, torch 2.13.0a0, compressed-tensors 0.17.0
+  container_digest: sha256:1bb02ec8a61835d7cf05d938892cc2a98cb42629d4186403646c197f5e78a457
+  config_path: weights/config.json
+  served_model_name: chonk
+  capability_status:
+    generation: passed
+    tokenized_requests: not_run
+    rolling_loglikelihood: not_run
+    native_eval: not_run
+
+output:
+  checkpoint_dir: /capstor/store/cscs/swissai/infra01/users/hongyuchen/cs433/chonk_quantization/artifacts/<artifact_id>
+  manifest_path: artifact.json
+  shard_index: weights/model.safetensors.index.json
+  scales_and_zero_points: per-module weight_scale (BF16) inside the shards; no zero-points
+  source_command: python -m experiments.chonk_quantization.member_1_quantization.export_checkpoint
+  source_code_revision: 28ebe4a
+  notes: Group 128 along the input dim; all MLP input dims (3584, 1792, 1920, 8960) divide by 128.

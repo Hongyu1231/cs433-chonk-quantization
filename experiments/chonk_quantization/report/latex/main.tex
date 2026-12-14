@@ -1,0 +1,58 @@
+% CS-433 Project 2 report. Build: see README.md in this directory.
+% Page budget: Sections 1-5 must fit in 4 pages. References, the ethics
+% section and the appendices are on extra pages and do not count.
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+
+% Figures live in ../data so the report and the repository share one copy.
+\graphicspath{{../data/}}
+
+% Drafting helper: \todo{...} prints in red. Remove every one before submission.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\variant}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Which Weights Can Go Low-Precision? Group-wise FP8 and MXFP4 Sensitivity of a 120B Hybrid MoE Language Model}
+
+\author{
+  \IEEEauthorblockN{Hongyu Chen, Chih-Ching Fan, Yiyang Chen}
+  % IEEEauthorblockA does not wrap lines: break them by hand with \\ .
+  \IEEEauthorblockA{EPFL, CS-433 Machine Learning\\
+  Hosted by the Machine Learning and Optimization Laboratory (MLO, Prof.~Martin Jaggi),\\
+  Swiss AI Initiative\\
+  hongyu.chen@epfl.ch, chih-ching.fan@epfl.ch, yiyang.chen@epfl.ch}
+}
+
+\maketitle
+
+\input{sections/abstract}
+
+% ---- Main text: 4 pages maximum ----
+\input{sections/introduction}   % Member 2
+\input{sections/methods}        % Member 1
+\input{sections/setup}          % Member 3
+\input{sections/results_quality}      % Member 2
+\input{sections/results_performance}  % Member 3
+\input{sections/discussion}     % Member 2
+
+% ---- Extra pages: not counted in the 4-page limit ----
+\clearpage
+\input{sections/ethics}         % Member 1
+
+\bibliographystyle{IEEEtran}
+\bibliography{../references}
+
+\appendices
+\input{sections/appendix_artifacts}   % Member 1
+\input{sections/appendix_ai_usage}    % Member 1 assembles, everyone contributes
+
+\end{document}

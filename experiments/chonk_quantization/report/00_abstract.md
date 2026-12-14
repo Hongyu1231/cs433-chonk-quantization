@@ -1,0 +1,5 @@
+# Abstract
+
+We study single-weight-group quantization of the Swiss AI Chonk 120B MoE HF checkpoint `base-iter-0059604`. We compare a BF16 control and 36 variants that quantize one of 18 weight groups to FP8 E4M3FN or MXFP4 E2M1. We measure serialized weight size and evaluate rolling negative log-likelihood on 264,526 WikiText-2 validation tokens for all 37 artifacts. For all 36 low-precision variants, we benchmark synthetic serving on one Clariden node with four GH200 GPUs using matched per-job BF16 controls. The largest logical weight reduction is 46.60% for MXFP4 MoE expert input. Sixteen of the 36 native variants improve median generated-token throughput, and sampled peak GPU memory falls by 0.01–1.83%. Attention QKV FP8 increases median throughput by 14.10% with mean NLL rising by 0.000119 nats/token. The serving results cover one fixed workload and three repetitions per configuration.
+
+[Experimental setup](03_experimental_setup.md) · [Performance results and figures](05_performance_results.md) · [Combined data](data/grouped-member3-results.json)

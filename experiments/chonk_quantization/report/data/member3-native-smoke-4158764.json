@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "job": "4158764",
+  "source_git_commit": "248a7df866273a4108e77d36d3aa81f1fbb2759e",
+  "archive_sha256": "85a1e106411e2ef518cb053a1c70ffa7327d8d0a65573000023e3c0aee9e8b65",
+  "runtime_versions": {
+    "vllm": "0.28.0+apertus2.200556e64",
+    "torch": "2.13.0a0+9186a08b2c.nv26.7.59513937",
+    "compressed-tensors": "0.17.0"
+  },
+  "native_profile": null,
+  "variants": [
+    {
+      "variant_id": "kda_gate_input-fp8",
+      "artifact_id": "chonk-c741618e722b-kda_gate_input-fp8-19aa89d2",
+      "artifact_manifest_sha256": "2511c6bd52565820c482e05e87b294eecb0144a545c3b23531ca8e01aa42169b",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "e189a43410765284f2a577998fa2388aaabfa901d8f1350c7e3316d5d5872e44",
+      "smoke_json_sha256": "690502cdc3f74e1506a87c8a4ed12dcec6cd7018357f4b90cfd9511f4446da95"
+    },
+    {
+      "variant_id": "kda_gate_output-fp8",
+      "artifact_id": "chonk-c741618e722b-kda_gate_output-fp8-19aa89d2",
+      "artifact_manifest_sha256": "543a0dfe04982096215d65c7a184867c217ea7d214863895e1bf7dccb104a01d",
+      "status": "passed",
+      "runtime_path": "native",
+      "fp8_shim_enabled": true,
+      "nonempty_generations": 4,
+      "linear_kernel": null,
+      "server_log_sha256": "a990bd2873c5a8ac1703f0b37ddd0443f416476cb5fadcbec0ba7d2b2e1ddbcb",
+      "smoke_json_sha256": "f2527e9f5aec5444903aa014234a29a1cc860fd3618e4cd866683eee853fe489"
+    }
+  ]
+}

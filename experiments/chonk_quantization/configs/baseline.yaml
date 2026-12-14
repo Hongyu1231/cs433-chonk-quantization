@@ -1,0 +1,17 @@
+schema_version: 1
+experiment: baseline
+backend: megatron
+status: checkpoint_precision_unverified
+quantization_format: native_bf16_fp8_experts_unverified
+quantization_granularity: checkpoint_defined_unverified
+calibration_method: none
+comparison_family: native_reference
+node_count: 8
+gpus_per_node: 4
+batch_size: 8
+sequence_length: 4096
+evaluation_group: english
+seed: 1234
+warmup_requests: 16
+measured_requests: 128
+repetitions: 3

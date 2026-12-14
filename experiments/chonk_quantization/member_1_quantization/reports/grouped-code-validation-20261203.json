@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-03T19:16:52.062445+00:00",
+  "execution_environment": "local Windows CPU; not the pinned CSCS container",
+  "python": "3.13.5",
+  "exporter_sha256": "95eaf5d44bcce02b626259a9b6ef0031ec9544f685640cf6bf9547392e4ee4b3",
+  "unittest": {
+    "status": "passed",
+    "count": 45,
+    "command": "python -m unittest tests.test_chonk_float_formats tests.test_chonk_float_metadata tests.test_chonk_weight_groups tests.test_chonk_grouped_export tests.test_chonk_grouped_integrity tests.test_chonk_member1_export -q"
+  },
+  "tiny_synthetic_variants_exported_and_validated": 37,
+  "framework_cross_check": {
+    "checks": [
+      "metadata_schema",
+      "fp8_bits",
+      "fp8_reconstruction",
+      "mxfp4_native_unpack",
+      "mxfp4_nibble_order",
+      "safetensors_native_read"
+    ],
+    "gpu_work": false,
+    "model_loading": "not_run",
+    "schema_version": 1,
+    "status": "passed",
+    "versions": {
+      "compressed-tensors": "0.17.0",
+      "safetensors": "0.8.0",
+      "torch": "2.10.0+cpu"
+    }
+  },
+  "full_chonk_export": "not_run",
+  "cluster_job_submitted": false,
+  "full_model_loading": "not_run",
+  "notes": "Native FP8 conversion, MXFP4 unpacking, metadata schema, and safetensors reading were checked with actual libraries. CSCS image/model kernel validation is separate."
+}

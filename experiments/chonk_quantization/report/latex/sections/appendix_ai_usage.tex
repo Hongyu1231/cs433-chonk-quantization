@@ -1,0 +1,27 @@
+% Required by the course: state explicitly how LLM tools were used.
+% Each member writes their own paragraph. Member 1 assembles the section.
+\section{Use of AI tools}\label{app:ai}
+
+All authors used AI coding assistants. The authors reviewed, tested and take
+responsibility for all code, numbers and text in this report. Every reported
+number comes from the committed result files or the raw logs on the cluster,
+not from model output.
+
+\textbf{Member 1 (quantization and artifacts).} I used Claude Code
+(Anthropic) as a coding agent to write and debug the exporter, the FP8 and
+MXFP4 reference codecs, the static validation, the Slurm job scripts, the
+dequantize-on-load adapter and the vLLM bug fix, and to read server logs when
+runs failed. It also drafted documentation and parts of
+Section~\ref{sec:methods}, which I then checked against the code and the
+exported data. Codec correctness was established by unit tests and by
+comparison with the compressed-tensors library, not by trusting the assistant.
+
+\textbf{Member 2 (quality evaluation).} We used OpenAI Codex to help
+implement the scoring harness and unit tests, prepare the Slurm jobs,
+aggregate token likelihoods, generate the heatmap, and draft the quality
+section. We checked rolling-window coverage and NLL aggregation with unit
+tests, verified that all configurations scored identical targets, and
+matched each quality record to its intended artifact ID. We then
+cross-checked the report values against the saved records.
+
+\input{sections/member3_ai}
