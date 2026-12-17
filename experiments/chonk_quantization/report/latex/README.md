@@ -1,8 +1,7 @@
 # LaTeX report source
 
 This directory is the **source of truth** for the submitted PDF. The Markdown
-files one level up are working notes. The [current PDF](main.pdf) is a team
-draft. All figure and table inputs are checked in, so compiling it requires
+files one level up are working notes. The [compiled report](main.pdf) is included here. All figure and table inputs are checked in, so compiling it requires
 only a LaTeX toolchain. Run local commands below from this directory unless
 a command explicitly starts at the repository root.
 

@@ -10,6 +10,12 @@ Authors: Hongyu Chen, Chih-Ching Fan, Yiyang Chen.
 - **Code organization, setup, reproduction steps and data location:**
   [`experiments/chonk_quantization/README.md`](experiments/chonk_quantization/README.md)
 
+## Reproduce the results
+
+With Python 3.11, follow the [CPU setup and tests](experiments/chonk_quantization/README.md#setup)
+to regenerate the weight-size table, Table II and Figure 2 from the published data.
+Rerunning model inference requires access to the lab checkpoint and Clariden.
+
 ## Interactive Figure 2
 
 **[Explore Figure 2 online](https://hongyu1231.github.io/cs433-chonk-quantization/experiments/chonk_quantization/report/latex/figure2.html)** · 18 weight groups, 36 variants. No installation required.

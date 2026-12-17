@@ -1,0 +1,6 @@
+# Public analysis and unit tests, Python 3.11
+numpy==1.26.4
+PyYAML==6.0.3
+python-dotenv==1.2.1
+matplotlib==3.10.7
+tokenizers==0.22.1

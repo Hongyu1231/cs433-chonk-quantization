@@ -77,15 +77,15 @@ def render(cfg: dict, step: int | None) -> str:
         ):
             raise ValueError("Native workload differs from upstream recipe; review before changing it")
         return _render(native, step, dependency_singleton=False)
-    from tools.inference.vllm_server import render as render_server
-
-    from inference.chonk_vllm import build_config
-
     if cfg["quantization_format"] != "bf16" or cfg["backend"] != "vllm":
         raise ValueError("Only the existing BF16 HF control is implemented")
     if os.environ.get("FP8", "0") != "0":
         raise ValueError("Unset FP8 or set FP8=0 for the HF BF16 control")
     required("CONTAINER_EDF")
+    from tools.inference.vllm_server import render as render_server
+
+    from inference.chonk_vllm import build_config
+
     server = build_config(required("CHONK_HF_CHECKPOINT"), cfg["sequence_length"])
     server.name = experiment_id()
     server.nodes = cfg["node_count"]

@@ -165,10 +165,16 @@ class BenchmarkPlanTest(unittest.TestCase):
                 self.assertNotIn("`", argument)
 
 
+def render_wrapper(inputs: RenderInputs) -> dict[str, Path]:
+    # Exercise our manifest, wrapper and execution guards without the lab launcher.
+    with patch.object(orchestrate, "_render_server", return_value="#!/bin/sh\nexit 1\n"):
+        return render_artifacts(inputs)
+
+
 class BenchmarkOrchestrationTest(unittest.TestCase):
     def test_probe_uses_reserved_node_memory_for_large_image_startup(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            artifacts = render_artifacts(render_inputs(Path(directory)))
+            artifacts = render_wrapper(render_inputs(Path(directory)))
             manifest = json.loads(artifacts["manifest"].read_text())
             def captured_probe(command, **kwargs):
                 Path(manifest["runtime_help_path"]).write_text(HELP)
@@ -183,7 +189,7 @@ class BenchmarkOrchestrationTest(unittest.TestCase):
 
     def test_failed_runtime_probe_never_starts_server(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            artifacts = render_artifacts(render_inputs(Path(directory)))
+            artifacts = render_wrapper(render_inputs(Path(directory)))
             with (
                 patch.dict("os.environ", {"CS433_BENCHMARK_APPROVED": "1", "SLURM_JOB_ID": "test-only"}),
                 patch.object(orchestrate, "_probe_runtime", side_effect=OrchestrationError("unsupported CLI")),
@@ -197,7 +203,7 @@ class BenchmarkOrchestrationTest(unittest.TestCase):
 
     def test_existing_status_is_preserved_before_any_probe(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            artifacts = render_artifacts(render_inputs(Path(directory)))
+            artifacts = render_wrapper(render_inputs(Path(directory)))
             status = Path(directory) / "results/benchmark-status.json"
             previous = '{"status":"completed","keep":"previous result"}'
             status.write_text(previous)
@@ -210,16 +216,26 @@ class BenchmarkOrchestrationTest(unittest.TestCase):
             probe.assert_not_called()
             self.assertEqual(status.read_text(), previous)
 
-    def test_render_emits_reviewable_four_node_wrapper_and_manifest(self) -> None:
+    def test_lab_server_render(self) -> None:
+        try:
+            import tools.inference.vllm_server  # noqa: F401
+        except ModuleNotFoundError as exc:
+            if exc.name not in {"tools", "tools.inference", "tools.inference.vllm_server", "spellbook"}:
+                raise
+            self.skipTest(f"lab vLLM launcher requires {exc.name}")
         with tempfile.TemporaryDirectory() as directory:
             artifacts = render_artifacts(render_inputs(Path(directory)))
             server = artifacts["server"].read_text(encoding="utf-8")
-            wrapper = artifacts["wrapper"].read_text(encoding="utf-8")
-            manifest = json.loads(artifacts["manifest"].read_text(encoding="utf-8"))
-
         self.assertIn("#SBATCH --nodes=4", server)
         self.assertIn("#SBATCH --gpus-per-node=4", server)
         self.assertIn("--no-enable-prefix-caching", server)
+
+    def test_render_emits_reviewable_four_node_wrapper_and_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            artifacts = render_wrapper(render_inputs(Path(directory)))
+            wrapper = artifacts["wrapper"].read_text(encoding="utf-8")
+            manifest = json.loads(artifacts["manifest"].read_text(encoding="utf-8"))
+
         self.assertIn("#SBATCH --nodes=4", wrapper)
         self.assertIn("#SBATCH --gpus-per-node=4", wrapper)
         self.assertIn("#SBATCH --cpus-per-task=288", wrapper)
@@ -249,7 +265,7 @@ class BenchmarkOrchestrationTest(unittest.TestCase):
 
     def test_run_requires_execution_gate_before_reading_or_starting_manifest(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            artifacts = render_artifacts(render_inputs(Path(directory)))
+            artifacts = render_wrapper(render_inputs(Path(directory)))
             with self.assertRaisesRegex(PermissionError, "--execute"):
                 run_manifest(artifacts["manifest"], execute=False)
             self.assertFalse((Path(directory) / "results" / "benchmark-status.json").exists())

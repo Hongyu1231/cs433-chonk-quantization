@@ -18,13 +18,12 @@ a study of quantized multilingual LLMs reports that automatic metrics
 underestimate the damage and that non-Latin-script languages degrade
 most~\cite{marchisio2024multilingual}.
 
-\textbf{Evaluation.} We identified the risk by comparing the multilingual goal
+\textbf{Evaluation and mitigation.} We identified the risk by comparing the multilingual goal
 of the model family with the coverage of our evaluation data, and by
 reviewing the literature above. We could not measure it directly: our only
 non-English signal is one German text in a 199-token loading check, far too
 small to estimate a per-language effect.
-
-\textbf{How we took it into account.} We limit every quality claim in this
+We limit every quality claim in this
 report to English text and state this limitation in
 Section~\ref{sec:discussion}. We release the per-group results and the
 evaluation code so that the lab can repeat the measurement on multilingual

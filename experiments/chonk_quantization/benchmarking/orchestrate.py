@@ -203,11 +203,8 @@ exec {host_python} -m experiments.chonk_quantization.benchmarking.orchestrate ru
 '''
 
 
-def render_artifacts(inputs: RenderInputs) -> dict[str, Path]:
-    """Render server child, one-hour wrapper, and immutable metadata."""
-    config = _validate_inputs(inputs)
-    inputs.output_dir.mkdir(parents=True, exist_ok=True)
-    inputs.results_dir.mkdir(parents=True, exist_ok=True)
+def _render_server(inputs: RenderInputs, config: dict[str, Any]) -> str:
+    """Render the server child with the lab launcher, separately from our wrapper."""
     # Importing the existing launcher keeps all server-specific vLLM settings in
     # inference/chonk_vllm.py. These environment values are concrete for render.
     from tools.inference.vllm_server import render as render_server
@@ -244,10 +241,18 @@ def render_artifacts(inputs: RenderInputs) -> dict[str, Path]:
         server_config.vllm_args["max_num_batched_tokens"] = int(config["max_num_batched_tokens"])
         server_config.name = f"{inputs.experiment_id}-server"
         server_config.log_dir = str(inputs.output_dir / "server-logs")
-        server_script_text = render_server(server_config)
+        return render_server(server_config)
     finally:
         os.environ.clear()
         os.environ.update(original)
+
+
+def render_artifacts(inputs: RenderInputs) -> dict[str, Path]:
+    """Render server child, one-hour wrapper, and immutable metadata."""
+    config = _validate_inputs(inputs)
+    inputs.output_dir.mkdir(parents=True, exist_ok=True)
+    inputs.results_dir.mkdir(parents=True, exist_ok=True)
+    server_script_text = _render_server(inputs, config)
 
     server_script = inputs.output_dir / "server-child.sbatch"
     wrapper = inputs.output_dir / "benchmark.sbatch"

@@ -22,6 +22,12 @@ class QuantizationSetupTest(unittest.TestCase):
                 workflow.render(cfg, 1)
 
     def test_native_overrides_and_renders_without_submission(self):
+        try:
+            import evals.megatron_eval  # noqa: F401
+        except ModuleNotFoundError as exc:
+            if exc.name not in {"evals.megatron_eval", "spellbook"}:
+                raise
+            self.skipTest(f"lab Megatron launcher requires {exc.name}")
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             environment = {

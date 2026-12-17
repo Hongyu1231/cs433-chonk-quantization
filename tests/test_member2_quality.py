@@ -124,16 +124,28 @@ def freeze_fixture(root, tokenizer_sha):
 
 @unittest.skipUnless(importlib.util.find_spec("tokenizers"), "optional integration check requires tokenizers")
 class RunnerTest(unittest.TestCase):
+    def test_runner_with_public_tokenizer_fixture(self):
+        from tokenizers import Tokenizer, models, pre_tokenizers
+
+        vocab = {"[UNK]": 0, "Two": 1, "short": 2, "lines": 3, "a": 4, "text": 5}
+        tokenizer = Tokenizer(models.WordLevel(vocab, unk_token="[UNK]"))
+        tokenizer.pre_tokenizer = pre_tokenizers.Whitespace()
+        self._check_runner(tokenizer)
+
     def test_runner_against_endpoint_fixture_with_real_chonk_tokenizer(self):
         from tokenizers import Tokenizer
 
         source_tokenizer = Path("conversions/chonk/reference/tokenizer.json")
-        tokenizer = Tokenizer.from_file(str(source_tokenizer))
+        if not source_tokenizer.is_file():
+            self.skipTest(f"requires lab tokenizer at {source_tokenizer}")
+        self._check_runner(Tokenizer.from_file(str(source_tokenizer)))
+
+    def _check_runner(self, tokenizer):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             weights = root / "weights"
             weights.mkdir()
-            (weights / "tokenizer.json").symlink_to(source_tokenizer.resolve())
+            tokenizer.save(str(weights / "tokenizer.json"))
             write_json(weights / INDEX, {"weight_map": {}})
             write_json(weights / "config.json", {})
             manifest, profile = root / "artifact.json", root / "profile.json"

@@ -31,21 +31,19 @@ two server examples added in `inference/examples/`.
 
 ## Setup
 
-Python 3.11 or newer. Run every command from the repository root. The steps
-without a GPU need only four public packages (tested with Python 3.14 and the
-versions below):
+For the public CPU workflow, use **Python 3.11** in a fresh virtual environment.
+Run commands from the repository root unless a step changes directory.
+Install the pinned public dependencies, including Hugging Face
+[tokenizers](https://github.com/huggingface/tokenizers) for the local scoring test.
 
 ```bash
-python -m pip install numpy==2.5.5 PyYAML==6.0.4 python-dotenv==1.2.4 matplotlib==3.11.2
+python -m pip install -r requirements-cpu.txt
 ```
 
-[`pyproject.toml`](../../pyproject.toml) and [`uv.lock`](../../uv.lock) pin the
-full environment used on the cluster (`uv sync --locked`). It includes the
-lab's `spellbook` launcher, which is a private Swiss AI repository. Without it,
-everything below works except rendering the cluster launch scripts (7 tests in
-`test_chonk_benchmark` and `test_chonk_quantization`). GPU jobs ran in the
-pinned vLLM container described in
-[`inference/vllm-apertus2.toml`](../../inference/vllm-apertus2.toml)
+The Clariden environment is separate. [pyproject.toml](../../pyproject.toml)
+and [uv.lock](../../uv.lock) pin the private Swiss AI Spellbook dependency
+for lab users (`uv sync --locked`). The published serving measurements use
+the [vLLM container](../../inference/vllm-apertus2.toml)
 (vLLM 0.28.0+apertus2.200556e64).
 
 ## Reproduce without a GPU
@@ -53,13 +51,8 @@ pinned vLLM container described in
 These steps use only files committed to the repository.
 
 ```bash
-# 1. Unit tests for our code (86 tests, about 2 minutes on a laptop)
-python -m unittest tests.test_chonk_float_formats tests.test_chonk_float_metadata \
-  tests.test_chonk_grouped_export tests.test_chonk_grouped_integrity \
-  tests.test_chonk_member1_export tests.test_chonk_quantization \
-  tests.test_chonk_weight_groups tests.test_chonk_benchmark \
-  tests.test_benchmark_summary tests.test_member2_quality \
-  tests.test_member3_native_shim tests.test_clariden_preflight
+# 1. Unit and integration tests. Verbose mode lists each optional skip.
+python -m unittest discover -s tests -v
 
 # 2. Weight-size table for all 37 artifacts (report Table III)
 python -m experiments.chonk_quantization.member_3_performance.size_table
@@ -70,8 +63,22 @@ python performance_figure.py
 tectonic -X compile main.tex   # or latexmk -pdf main.tex
 ```
 
-Four tests skip without PyTorch, PyArrow or the tokenizers package; they run
-on the cluster.
+The suite checks the benchmark wrapper and execution guards with a
+non-running server fixture. It also exercises rolling-window scoring with
+a small in-memory tokenizer and simulated responses. The following checks
+need additional resources and report explicit skips when unavailable.
+
+- Three CPU tensor checks require PyTorch.
+- Two legacy launch-script checks require the lab adapters
+  `tools.inference.vllm_server` and `evals.megatron_eval` with their dependencies.
+  These adapters are outside the public checkout. Lab users can run these
+  checks in the full Apertus environment with those modules on the import path.
+- The real tokenizer integration check requires the authorized Chonk
+  `tokenizer.json` at `conversions/chonk/reference/tokenizer.json`.
+
+Table II and Figure 2 use the archived benchmark results. Regenerating them
+does not launch jobs or require the private adapters. See the
+[report build instructions](report/latex/README.md) for Tectonic setup.
 
 Figure 1 is drawn by
 [`member_2_evaluation/summarize_quality.py`](member_2_evaluation/summarize_quality.py)
